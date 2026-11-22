@@ -1,0 +1,25 @@
+# Local files
+.DS_Store
+*.log
+
+# Dependencies and package caches
+node_modules/
+.pnpm-store/
+
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Build and hosting output
+.next/
+out/
+dist/
+.output/
+.vercel/
+*.tsbuildinfo
+
+# Test output
+coverage/
+playwright-report/
+test-results/
