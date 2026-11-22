@@ -53,5 +53,3 @@ The workspace currently contains planning files and no application dependencies.
 ## Editorial planning
 
 The [campaign roadmap](https://docs.google.com/document/d/1IdK-QHx1NXRwjTjd5hbeSzvxcNkvKBTiMMnemQHz_cg/edit?usp=drivesdk) is the source of truth for deadlines. The [first editorial brief](https://docs.google.com/document/d/1QKMVk6GxAP4m6v5JG008golI_AA56mdhztRrVh7tSe8/edit?usp=drivesdk) holds the detailed scope and research; Google Docs access may be required.
-
-The existing [Nuxt Variant Gallery](https://github.com/musebe/cloudinary-variant-gallery) remains a separate project and can be referenced where relevant.
