@@ -18,6 +18,6 @@
 - [Rapha](https://cloudinary.com/customers/rapha): main performance example.
 - [Marks & Spencer](https://cloudinary.com/customers/marks-and-spencer): short supporting example.
 
-Keep customer outcomes separate from demo measurements. Use source-specific sales, conversion, page-performance and publishing metrics accurately.
+Use these published Cloudinary customer stories as the primary sources for customer evidence. Attribute each result to its customer and preserve the original sales, conversion, page-performance or publishing metric. Report our demo measurements separately.
 
 [Playbook index](README.md)

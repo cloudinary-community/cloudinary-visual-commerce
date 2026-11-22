@@ -1,19 +1,25 @@
 # Media sources and credits
 
-**Status:** Source research. No media has been selected, downloaded or imported for this repository.
+**Selected source:** Cloudinary's public electric-car Product Gallery example supplies the photos, video and real 360 spin for this campaign.
 
-| Candidate | Intended use | Rights and selection status |
+**Status:** Source selected. Asset inventory, frame-order review and delivery checks are pending. No media has been downloaded or imported for this repository.
+
+## Cloudinary media first
+
+Use Cloudinary's public documentation and demo assets first. Consider an external source only for a specific media requirement that Cloudinary's own examples do not cover.
+
+The [official Product Gallery documentation](https://cloudinary.com/documentation/product_gallery) presents the following media together in the `demo` product environment:
+
+| Media | Documented selector | Intended use |
 | --- | --- | --- |
-| [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) | Matching product photos and captured 360 sequence | CC BY 4.0; select the product and inspect all ordered frames |
-| [MART PRODUCTION perfume clip](https://www.pexels.com/video/a-bottle-of-perfume-next-to-a-white-rose-8447664/) | On-demand product-video example | Candidate under the Pexels license; visual review pending |
-| [Cloudinary electric-car Product Gallery example](https://cloudinary.com/documentation/product_gallery) | Cohesive technical reference for photo, video and spin | Media reuse permission has not been established for this repository |
+| Product photos | Image tag `electric_car_product_gallery_demo` | Hero delivery, format/quality, responsive images and zoom |
+| Product video | Video tag `electric_car_product_gallery_demo` | Poster, on-demand playback and streaming |
+| Real 360 spin | Image tag `electric_car_360_product_gallery_demo` | Ordered spin loaded after viewer activation |
 
-## Records for selected assets
+## Implementation records
 
-Before importing media, add its original source, creator, license or permission, product identifier, original filename and any changes made.
+Record the original Cloudinary source URL, cloud name, public ID, resource type, product association and any transformations for each selected asset. Credit Cloudinary's public Product Gallery example.
 
-For Amazon Berkeley Objects, preserve the dataset's attribution to Amazon.com, link to [CC BY 4.0](https://amazon-berkeley-objects.s3.amazonaws.com/LICENSE-CC-BY-4.0.txt) and describe modifications. The [official AWS listing](https://registry.opendata.aws/amazon-berkeley-objects/) documents the current license.
+Inspect the full spin sequence, preserve its order and record the frame manifest. Check photo dimensions, video duration, poster selection and delivery behavior before reporting results.
 
-For the stock-video candidate, retain its source and the applicable [Pexels license](https://www.pexels.com/license/).
-
-Store delivery media in Cloudinary. Keep source and attribution records here, with the selected product and ordered spin-frame manifest alongside the implementation.
+Store the delivery configuration and media manifest alongside the implementation. Record measured outputs in the [first playbook's evidence folder](playbooks/01-rich-storefronts/evidence/README.md).

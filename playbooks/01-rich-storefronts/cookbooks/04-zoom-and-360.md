@@ -4,7 +4,7 @@
 
 **Objective:** Add a rich viewer after activation using detailed product photography and a real ordered spin sequence.
 
-**Planned verification:** Inspect every frame and its order. Record initial requests, viewer activation and interaction readiness. Include keyboard behavior and failures. Source candidates are identified; final media selection is pending.
+**Planned verification:** Inspect every frame and its order. Record initial requests, viewer activation and interaction readiness. Include keyboard behavior and failures. Use Cloudinary's selected electric-car spin set; the full asset inventory and frame-order review are pending.
 
 ## Implementation plan
 
