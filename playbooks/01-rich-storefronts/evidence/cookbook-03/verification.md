@@ -8,7 +8,7 @@ Date: December 9, 2026 (Africa/Nairobi). Scope: the shared product page, Origina
 - Next.js 16.5.1; React 19.3.1; next-cloudinary 7.1.1; TypeScript 5.9.3; Tailwind CSS 4.3.5.
 - Playwright 1.65.2 with its matching Chromium 159.0.8154.6. Desktop Chrome and Pixel 7 emulation, not a physical Android device or cross-browser certification.
 - Production build and browser-test server. Public images from Caroline's red-sneaker set in Cloudinary's `demo` environment; no uploads or account writes.
-- Local changes are not committed or pushed yet. Record the reviewed commit before publication benchmarks and recordings.
+- The verified foundation was published as commit `10a0d31ce681d05c2acac33dc2928c0808864fd8`. On December 9, 2026, the existing repository was transferred from `musebe` to `cloudinary-community`, preserving the repository ID and history. Record the exact reviewed commit again before publication benchmarks and recordings; later link-only updates may follow this foundation commit.
 
 ## Passing checks
 
@@ -49,4 +49,4 @@ The comparison-clarity follow-up replaced ambiguous `Source` labels with `Origin
 
 Checkpoint 1 stops here for interface review. Next: controlled repeated benchmarks and embedded results, the isolated failure/fix demonstrations, runnable standalone HTML, the verified AI workflow, captions/transcripts and recordings. Confirm media-use permissions and account delivery defaults before publishing comparisons.
 
-Netlify configuration is prepared, not deployed or adapter-verified. After deployment, repeat the health, image, navigation and error checks; ensure Cloudinary delivery is not double optimized. Cloudinary's destination repository and access still need confirmation before code handoff.
+Netlify configuration is prepared, not deployed or adapter-verified. After access is provided, connect [the transferred organization repository](https://github.com/cloudinary-community/cloudinary-visual-commerce) and repeat the health, image, navigation and error checks; ensure Cloudinary delivery is not double optimized. Do not treat the completed GitHub transfer as a completed deployment.

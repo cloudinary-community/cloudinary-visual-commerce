@@ -6,6 +6,7 @@ test("loads the real product and switches delivery with a full navigation", asyn
   await page.goto("/?mode=optimized");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Optimize your product images for speed");
   await expect(page).toHaveTitle("Optimize your product images for speed with Cloudinary");
+  await expect(page.getByRole("link", { name: "View source" })).toHaveAttribute("href", "https://github.com/cloudinary-community/cloudinary-visual-commerce");
   const settings = page.getByRole("table", { name: "Delivery settings comparison" });
   await expect(settings.getByRole("columnheader", { name: "Optimized Viewing now", exact: true })).toBeVisible();
   await expect(page.getByText("Original source size", { exact: true })).toHaveCount(3);

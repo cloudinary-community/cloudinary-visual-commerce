@@ -13,7 +13,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-5">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Image comparison routes need document navigations, not client transitions. */}
           <a href="/" className="min-h-11 content-center text-base font-bold tracking-tight">Cloudinary <span className="font-normal text-ink-muted">/ Visual commerce</span></a>
-          <a href="https://github.com/musebe/cloudinary-visual-commerce" className="min-h-11 content-center text-sm font-semibold text-brand hover:text-brand-hover">View source ↗</a>
+          <a href="https://github.com/cloudinary-community/cloudinary-visual-commerce" className="min-h-11 content-center text-sm font-semibold text-brand hover:text-brand-hover">View source ↗</a>
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl px-6 pb-16 pt-8 sm:pt-12">
@@ -71,7 +71,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
           <h2 id="benchmark-title" className="text-2xl font-semibold tracking-tight">Benchmark comparison</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-ink-muted">The embedded benchmark will compare separate, repeated page loads in Original and Optimized modes. Measured results will appear here after the benchmark runner is verified.</p>
           <div role="status" className="mt-5 rounded-xl border border-line bg-white px-5 py-4 text-sm font-medium">No benchmark runs published yet. No performance savings claimed.</div>
-          <a href="https://github.com/musebe/cloudinary-visual-commerce/tree/main/playbooks/01-rich-storefronts/evidence" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:text-brand-hover">Read the measurement plan ↗</a>
+          <a href="https://github.com/cloudinary-community/cloudinary-visual-commerce/tree/main/playbooks/01-rich-storefronts/evidence" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:text-brand-hover">Read the measurement plan ↗</a>
         </section>
 
         <section aria-labelledby="method-title" className="mt-10 max-w-3xl">

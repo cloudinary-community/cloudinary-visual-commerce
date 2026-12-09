@@ -57,7 +57,7 @@ Root forwarding scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build
 
 Netlify is the agreed deployment target for the shared storefront. The [site configuration](apps/storefront/netlify.toml) is prepared, with setup instructions in the storefront notes. Its hosted adapter/build and live behavior remain unverified; nothing has been deployed yet.
 
-Develop in `musebe/cloudinary-visual-commerce` for now, then hand the code over to Cloudinary's repository. Confirm the destination repository and access before changing remotes, transferring ownership or pushing there. Keep media credits, the verified lockfile, reproduction instructions and cookbook evidence with the source. No repository transfer or external push has been performed.
+The repository was transferred from `musebe` to [Cloudinary Community](https://github.com/cloudinary-community/cloudinary-visual-commerce) on December 9, 2026, preserving its name, commit history and public visibility. This is the canonical code location; Eugene retains push access. The local Git remote points to the organization repository. Keep media credits, the verified lockfile, reproduction instructions and cookbook evidence with the source. Netlify connection and deployment remain pending access.
 
 ## Editorial planning
 

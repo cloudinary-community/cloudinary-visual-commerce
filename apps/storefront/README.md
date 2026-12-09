@@ -59,7 +59,7 @@ When connecting the Git repository in Netlify:
 
 The local production build passes; the hosted Netlify build/adapter and deployment remain pending. Keep the preview `noindex` until publication is approved.
 
-Cloudinary's repository is the eventual code destination; its URL and write access still need confirmation. The current development repository remains `musebe/cloudinary-visual-commerce`. Preserve source, media attribution, lockfile, test instructions and evidence during the handoff. Do not change Git remotes or claim a completed transfer before the destination is confirmed.
+The canonical repository is [cloudinary-community/cloudinary-visual-commerce](https://github.com/cloudinary-community/cloudinary-visual-commerce). Ownership was transferred from `musebe` on December 9, 2026, with history and public visibility preserved; Eugene retains push access. The local Git origin has been updated. Preserve source, media attribution, lockfile, test instructions and evidence in this repository. Connect Netlify to this organization repository only after access is provided; no deployment has occurred.
 
 ## Official implementation references
 
