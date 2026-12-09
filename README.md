@@ -2,7 +2,7 @@
 
 Code, playbooks and implementation cookbooks for richer retail experiences with Cloudinary.
 
-**Status:** Cookbook 3's foundation is verified locally: lint, TypeScript, eight unit tests, the production build and six desktop/mobile browser checks pass. Benchmarks, recordings and deployment are still pending.
+**Status:** Cookbook 3's foundation is [live on Netlify](https://cloudinary-visual-commerce.netlify.app) under Cloudinary Corporate Marketing. Local lint, TypeScript, eight unit tests and the production build pass; six desktop/mobile browser checks also pass against the deployed site. Benchmarks and recordings remain pending.
 
 ## Start here
 
@@ -55,9 +55,9 @@ Root forwarding scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build
 
 ## Hosting and repository handoff
 
-Netlify is the agreed deployment target for the shared storefront. The [site configuration](apps/storefront/netlify.toml) is prepared, with setup instructions in the storefront notes. Its hosted adapter/build and live behavior remain unverified; nothing has been deployed yet.
+The shared storefront is [deployed on Netlify](https://cloudinary-visual-commerce.netlify.app) under Cloudinary Corporate Marketing. The [site configuration](apps/storefront/netlify.toml), setup instructions and [verification record](playbooks/01-rich-storefronts/evidence/cookbook-03/verification.md) describe the tested monorepo and adapter setup. This is a foundation preview with `noindex`, not a finished cookbook or published benchmark.
 
-The repository was transferred from `musebe` to [Cloudinary Community](https://github.com/cloudinary-community/cloudinary-visual-commerce) on December 9, 2026, preserving its name, commit history and public visibility. This is the canonical code location; Eugene retains push access. The local Git remote points to the organization repository. Keep media credits, the verified lockfile, reproduction instructions and cookbook evidence with the source. Netlify connection and deployment remain pending access.
+The repository was transferred from `musebe` to [Cloudinary Community](https://github.com/cloudinary-community/cloudinary-visual-commerce) on December 9, 2026, preserving its name, commit history and public visibility. This is the canonical code location; Eugene retains push access. The local Git remote points to the organization repository. Keep media credits, the verified lockfile, reproduction instructions and cookbook evidence with the source. The first deploy was made through the CLI; automatic Git deployments still require connecting this repository to the existing Netlify project.
 
 ## Editorial planning
 

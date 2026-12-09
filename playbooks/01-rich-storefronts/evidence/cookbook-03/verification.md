@@ -49,4 +49,12 @@ The comparison-clarity follow-up replaced ambiguous `Source` labels with `Origin
 
 Checkpoint 1 stops here for interface review. Next: controlled repeated benchmarks and embedded results, the isolated failure/fix demonstrations, runnable standalone HTML, the verified AI workflow, captions/transcripts and recordings. Confirm media-use permissions and account delivery defaults before publishing comparisons.
 
-Netlify configuration is prepared, not deployed or adapter-verified. After access is provided, connect [the transferred organization repository](https://github.com/cloudinary-community/cloudinary-visual-commerce) and repeat the health, image, navigation and error checks; ensure Cloudinary delivery is not double optimized. Do not treat the completed GitHub transfer as a completed deployment.
+## Netlify deployment verification
+
+The [foundation preview](https://cloudinary-visual-commerce.netlify.app) is deployed under Cloudinary Corporate Marketing (`corp-marketing`). Project ID: `758b6511-8fd2-4e2e-a85d-56d10e30d972`. Verified production deploy: `6b19c000019fe5b1db483c81`, using CLI 27.25.0 and automatically selected Next.js adapter 5.16.11. This is a local CLI build-and-upload, not a Git-connected remote build.
+
+The six desktop/mobile browser cases pass against production. Separate checks confirm `/`, both mode URLs and `/api/health` return 200, the health JSON reports the foundation checkpoint and pending benchmarks, all four displayed images load, no image request uses the Next/Netlify optimization proxy, and `noindex, nofollow` remains. No production timings or savings are claimed.
+
+Early attempts encountered service/DNS connection failures. A separate prebuilt upload then exposed a static-output path problem: server-rendered HTML and health returned 200 but compiled assets returned 404. The complete adapter build-and-deploy lifecycle fixed the issue; the final browser suite passes. Netlify-generated build trees are excluded from source lint/type checks and all state/authentication files remain ignored. Credentials are not recorded here.
+
+Automatic deployments still require authorizing GitHub and connecting [the organization repository](https://github.com/cloudinary-community/cloudinary-visual-commerce) to this existing Netlify project. Keep package directory `apps/storefront`, base at repository root and the committed build command/publish path. Do not create a duplicate site.

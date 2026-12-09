@@ -1,6 +1,6 @@
 # Storefront demo
 
-**Status:** Checkpoint 1 verified locally. Lint, TypeScript, eight unit tests, the production build and six desktop/mobile browser checks pass. No benchmark savings, videos or deployed demo are claimed.
+**Status:** Checkpoint 1 is [live on Netlify](https://cloudinary-visual-commerce.netlify.app). Lint, TypeScript, eight unit tests and the production build pass locally; six desktop/mobile browser checks pass against production. No benchmark savings or videos are claimed.
 
 ## Stack
 
@@ -57,9 +57,27 @@ When connecting the Git repository in Netlify:
 - Let Netlify supply its current OpenNext adapter automatically; no pinned adapter or static-export workaround is configured. No Cloudinary API secret is needed for this public-image checkpoint.
 - Check `/`, both mode URLs, `/api/health`, images, responsive layout and error behavior on the deployed site. Confirm image requests still go directly to Cloudinary rather than a Next/Netlify optimization proxy before collecting publication benchmarks.
 
-The local production build passes; the hosted Netlify build/adapter and deployment remain pending. Keep the preview `noindex` until publication is approved.
+The first deployment is live at https://cloudinary-visual-commerce.netlify.app in Cloudinary Corporate Marketing (`corp-marketing`). The deployed Next.js adapter is 5.16.11, selected automatically rather than pinned. The health route, both modes, direct Cloudinary images, static assets, errors/retry and mobile layout are verified. Keep the preview `noindex` until publication is approved.
 
-The canonical repository is [cloudinary-community/cloudinary-visual-commerce](https://github.com/cloudinary-community/cloudinary-visual-commerce). Ownership was transferred from `musebe` on December 9, 2026, with history and public visibility preserved; Eugene retains push access. The local Git origin has been updated. Preserve source, media attribution, lockfile, test instructions and evidence in this repository. Connect Netlify to this organization repository only after access is provided; no deployment has occurred.
+The local package is linked to the existing Netlify project. With Node 24, pnpm 10.34.5 and an authenticated current CLI, deploy from the repository root:
+
+```bash
+netlify deploy --prod --context production --filter @visual-commerce/storefront
+```
+
+Use the complete build-and-deploy lifecycle. The adapter temporarily changes the static-output layout during deployment; a separate `netlify build` followed by an unqualified `netlify deploy --no-build` can publish raw `.next` paths and break CSS/JavaScript. A successful HTTP response or `ready` status alone does not prove a working page. Do not enable verbose diagnostics or paste raw CLI failure dumps, which may contain authenticated request headers. Keep login files and `.netlify` state out of Git.
+
+Repeat the browser suite against production without starting a local server:
+
+```bash
+STOREFRONT_BASE_URL=https://cloudinary-visual-commerce.netlify.app pnpm test:e2e
+```
+
+This was a manual CLI deployment, not a Git-connected build. To deploy on every push, connect the existing project to `cloudinary-community/cloudinary-visual-commerce` through Netlify's GitHub authorization flow (or run `netlify init --filter @visual-commerce/storefront` in your own terminal). Apply the package/base settings above; do not create a second project. Subsequent pushes to the production branch will replace manual production deploys once continuous deployment is connected.
+
+Netlify CLI 27.25.0 is installed globally. Its setup installed project-local skills and Codex MCP configuration; these generated agent settings are ignored, and the MCP server loads on the next trusted Codex session. They are not runtime dependencies and no Cloudinary secret was added.
+
+The canonical repository is [cloudinary-community/cloudinary-visual-commerce](https://github.com/cloudinary-community/cloudinary-visual-commerce). Ownership was transferred from `musebe` on December 9, 2026, with history and public visibility preserved; Eugene retains push access. The local Git origin has been updated. Preserve source, media attribution, lockfile, test instructions and evidence in this repository.
 
 ## Official implementation references
 

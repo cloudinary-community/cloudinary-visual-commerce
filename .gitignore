@@ -20,6 +20,10 @@ dist/
 .netlify/
 *.tsbuildinfo
 
+# Generated local agent setup; keep per-user MCP configuration out of Git.
+.agents/skills/netlify-*/
+.codex/config.toml
+
 # Test output
 coverage/
 playwright-report/

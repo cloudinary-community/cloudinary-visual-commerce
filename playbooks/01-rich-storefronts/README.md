@@ -1,6 +1,6 @@
 # Rich Storefronts That Convert More
 
-**Status:** Approved to begin, per Eugene's confirmation. Cookbook 3's foundation passes local lint, TypeScript, unit tests, production build and desktop/mobile browser checks. Benchmarks, videos and deployment remain pending.
+**Status:** Approved to begin, per Eugene's confirmation. Cookbook 3's foundation is [live on Netlify](https://cloudinary-visual-commerce.netlify.app) and passes local lint, TypeScript, unit tests, production build and production desktop/mobile browser checks. Benchmarks and videos remain pending.
 
 **Question:** Which product visuals should we add, and how do we keep the product page fast?
 

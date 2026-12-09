@@ -2,10 +2,23 @@ import { expect, test } from "@playwright/test";
 
 test("loads the real product and switches delivery with a full navigation", async ({ page }) => {
   const proxiedImages: string[] = [];
-  page.on("request", (request) => { if (request.url().includes("/_next/image")) proxiedImages.push(request.url()); });
+  const failedStaticAssets: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path === "/_next/image" || path === "/.netlify/images") proxiedImages.push(path);
+  });
+  page.on("response", (response) => {
+    if (new URL(response.url()).pathname.startsWith("/_next/static/") && response.status() >= 400) {
+      failedStaticAssets.push(new URL(response.url()).pathname);
+    }
+  });
   await page.goto("/?mode=optimized");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Optimize your product images for speed");
   await expect(page).toHaveTitle("Optimize your product images for speed with Cloudinary");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  const health = await page.request.get("/api/health");
+  expect(health.status()).toBe(200);
+  expect(await health.json()).toMatchObject({ status: "ok", checkpoint: "cookbook-03-foundation" });
   await expect(page.getByRole("link", { name: "View source" })).toHaveAttribute("href", "https://github.com/cloudinary-community/cloudinary-visual-commerce");
   const settings = page.getByRole("table", { name: "Delivery settings comparison" });
   await expect(settings.getByRole("columnheader", { name: "Optimized Viewing now", exact: true })).toBeVisible();
@@ -42,6 +55,7 @@ test("loads the real product and switches delivery with a full navigation", asyn
   expect(await original.getAttribute("srcset")).toBeNull();
   expect(await original.getAttribute("src")).not.toMatch(/f_auto|q_auto|w_\d/);
   expect(proxiedImages).toEqual([]);
+  expect(failedStaticAssets).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   await expect(page.getByText("No benchmark runs published yet.", { exact: false })).toBeVisible();
 });
