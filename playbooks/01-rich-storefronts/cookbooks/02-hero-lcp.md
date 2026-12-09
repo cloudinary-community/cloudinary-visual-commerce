@@ -1,6 +1,6 @@
 # Fix product hero LCP with Next.js and Cloudinary
 
-**Status:** Planned companion tutorial. No implementation or measured result is claimed yet.
+**Status:** Legacy planning note, retained for history. This topic is now part of [Cookbook 3: Optimize your product images for speed](03-image-speed.md), not a separate cookbook. Use that approved outline and its current implementation status.
 
 **Objective:** Make the product hero discoverable, correctly sized and high priority.
 

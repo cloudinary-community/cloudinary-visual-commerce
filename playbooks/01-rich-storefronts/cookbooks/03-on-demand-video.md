@@ -1,6 +1,6 @@
 # Product video that loads on demand with Next.js and Cloudinary
 
-**Status:** Planned companion tutorial. No implementation or measured result is claimed yet.
+**Status:** Legacy planning note, retained for history. The approved recipe is [Cookbook 4: Lazy-load and stream product video](04-product-video.md). This filename's number is historical; use the approved outline and its current implementation status.
 
 **Objective:** Show a useful poster and start the product player when the shopper needs it.
 

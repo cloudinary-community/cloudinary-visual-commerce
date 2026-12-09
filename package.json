@@ -7,5 +7,15 @@
   "packageManager": "pnpm@10.34.5",
   "engines": {
     "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @visual-commerce/storefront dev",
+    "build": "pnpm --filter @visual-commerce/storefront build",
+    "start": "pnpm --filter @visual-commerce/storefront start",
+    "lint": "pnpm --filter @visual-commerce/storefront lint",
+    "typecheck": "pnpm --filter @visual-commerce/storefront typecheck",
+    "test": "pnpm --filter @visual-commerce/storefront test",
+    "test:e2e": "pnpm --filter @visual-commerce/storefront test:e2e",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   }
 }

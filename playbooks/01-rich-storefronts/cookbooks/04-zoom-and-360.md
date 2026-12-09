@@ -1,6 +1,6 @@
 # On-demand product zoom and 360 with Next.js and Cloudinary
 
-**Status:** Planned companion tutorial. No implementation or measured result is claimed yet.
+**Status:** Legacy planning note, retained for history. The approved recipe is [Cookbook 1: Add 360 spin and zoom without slowing the page](01-product-gallery.md), delivered last using Caroline's product set. The electric-car reference below is superseded; use the approved outline and its current implementation status.
 
 **Objective:** Add a rich viewer after activation using detailed product photography and a real ordered spin sequence.
 

@@ -1,0 +1,35 @@
+# Cookbook 3: Optimize your product images for speed with Cloudinary
+
+Build order 1 of 5. Playbook Steps 1/3/6. Working draft target: December 9, 2026, subject to verification and review. The foundation passes local build, lint, TypeScript, unit and desktop/mobile browser checks. Benchmarks, standalone HTML, failure demonstrations, recordings and the written draft are later checkpoints. See the [verification record](../evidence/cookbook-03/verification.md).
+
+1. **Why it matters.** Help phone shoppers see the product sooner without losing useful detail. Keep this about first impressions, not Gallery inspection.
+2. **What you need.** Node 24, pnpm 10.34.5, shared storefront, verified public images and compatible SDK/framework versions; recorded browser/network/cache conditions. No API secret is needed for public delivery.
+3. **Build it.** Same-layout hero and grid, Original/Optimized full-navigation modes, CldImage automatic format/quality, responsive sizes/srcset and reserved space. Non-lazy prioritized hero; no double optimization.
+4. **Measure it.** Reusable runner for LCP breakdown, load-event timing, hero request start, actual Content-Type, bytes, selected sources and detail. Repeat runs, retain raw data and report medians with conditions in the embedded benchmark section. Support monthly review; results pending.
+5. **Break it on purpose.** Isolate lazy hero, competing carousel/video, missing/grid-inappropriate sizes, overcompression, double optimization, missing dimensions, older-browser format behavior and misleading fast-desktop tests. Show symptom and retest the fix.
+6. **Do it without Next.js.** Runnable HTML with Cloudinary widths, automatic format/quality, srcset/sizes, dimensions and high-priority non-lazy hero. Planned, not built yet.
+7. **Build it with your AI assistant.** Cloudinary MCP and AI-ready docs with the approved prompt; validate real generated changes, not assumed performance numbers.
+8. **Next steps.** Playbook Step 3, Step 1 baseline and Step 6 review connections, then Cookbook 4.
+
+## Recording checkpoints
+
+| Verified stage | Capture | Embed at |
+| --- | --- | --- |
+| Baseline product | Original mobile load and source image | Why / What we build |
+| Optimized slice | Hero priority, format/quality and responsive sources | Build it |
+| Benchmark runner | Results, conditions, Network/Performance evidence | Measure it |
+| Isolated failures | Symptom, correction and retest | Break it |
+| Standalone HTML | Same principles without Next.js | Without Next.js |
+| AI workflow | Actual prompt, generated code and verification | AI assistant |
+
+Plan a captioned 6–7 minute chaptered walkthrough and shorter section clips only where useful. Capture benchmarks without recording overhead, then record the explanation. No recordings, audio, captions, uploads or published embeds have been produced. See the [recording plan](../evidence/cookbook-03/recordings/README.md).
+
+## Evidence and sources
+
+Demo results are lab findings, not field Core Web Vitals or a conversion lift. Customer stories remain separately attributed context. Confirm account delivery defaults and media-use permissions before publication. The older format/quality, hero-LCP and responsive-image notes are parts of this one approved recipe.
+
+- https://cloudinary.com/documentation/nextjs_image_optimization_tutorial
+- https://cloudinary.com/documentation/image_optimization
+- https://cloudinary.com/documentation/responsive_html
+- https://next.cloudinary.dev/cldimage/configuration
+- https://nextjs.org/docs/app/api-reference/components/image

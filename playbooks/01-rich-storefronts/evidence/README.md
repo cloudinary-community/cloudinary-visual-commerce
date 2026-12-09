@@ -1,6 +1,6 @@
 # Evidence
 
-**Status:** Pending implementation. No benchmark results or screenshots have been collected for this demo.
+**Status:** The [Cookbook 3 foundation](cookbook-03/verification.md) is locally verified. Browser screenshots were inspected as interface checks, not benchmark evidence. No benchmark results, published recordings or deployed-site measurements have been collected.
 
 For each completed feature, record:
 

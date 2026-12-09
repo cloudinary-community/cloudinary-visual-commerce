@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  /* Observed Cloudinary website colors, not a claim of full brand-manual approval.
+     https://cloudinary.com/wp-content/themes/cld-2021/assets/2022/css/global.css */
+  --color-brand: #3f5fff;
+  --color-brand-hover: #2640c2;
+  --color-ink: #0c163b;
+  --color-ink-muted: #596176;
+  --color-line: #e2e6ef;
+  --color-soft: #f6f8fc;
+  --color-image: #f4f1ed;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+html { color-scheme: light; scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--color-ink); }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--color-brand-hover); outline-offset: 4px; }
+::selection { background: #dce3ff; }
+
+@layer components {
+  .button-primary { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover motion-reduce:transition-none; }
+  .button-secondary { @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-soft motion-reduce:transition-none; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

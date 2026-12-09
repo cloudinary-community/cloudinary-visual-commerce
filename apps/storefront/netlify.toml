@@ -1,0 +1,12 @@
+# Netlify UI: package directory = apps/storefront; base directory = repository root.
+# Paths below are relative to that base directory, not this config file.
+[build]
+  command = "pnpm --filter @visual-commerce/storefront build"
+  publish = "apps/storefront/.next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  PNPM_FLAGS = "--frozen-lockfile"
+
+# Netlify detects Next.js and supplies its current OpenNext adapter automatically.
+# Keep Cloudinary image URLs direct; do not add an image-proxy redirect.

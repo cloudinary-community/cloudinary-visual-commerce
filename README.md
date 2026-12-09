@@ -2,7 +2,7 @@
 
 Code, playbooks and implementation cookbooks for richer retail experiences with Cloudinary.
 
-**Status:** Repository foundation. Article drafts, application code, live demos and measurements will be added as each feature is built and verified.
+**Status:** Cookbook 3's foundation is verified locally: lint, TypeScript, eight unit tests, the production build and six desktop/mobile browser checks pass. Benchmarks, recordings and deployment are still pending.
 
 ## Start here
 
@@ -16,7 +16,7 @@ The first piece is **Rich Storefronts That Convert More**: one leader-facing art
 
 | Playbook | Repository status |
 | --- | --- |
-| [1. Rich Storefronts That Convert More](playbooks/01-rich-storefronts/README.md) | Outlines prepared; implementation planned |
+| [1. Rich Storefronts That Convert More](playbooks/01-rich-storefronts/README.md) | Cookbook 3 foundation verified locally; benchmarks follow |
 | 2. Shoot Once, Sell Everywhere | Planned |
 | 3. Photoshoot to Product Page in Hours | Planned |
 | 4. On Brand, Whoever Made It | Planned |
@@ -45,11 +45,20 @@ Cookbooks will link to their exact implementation, demo route and verification s
 Use Node.js 24 and pnpm 10.34.5.
 
 ```bash
-pnpm install --frozen-lockfile
+npx pnpm@10.34.5 install --frozen-lockfile
+npx pnpm@10.34.5 dev
 ```
 
-The workspace currently contains planning files and no application dependencies. Runnable development and build commands will be documented when the storefront is scaffolded.
+Open http://127.0.0.1:3000 after installation succeeds. The generated application lockfile is included; preserve it for reproducible installs. Do not use the global pnpm 7 with this pnpm 10 workspace. The local folder's `cloudinary-media-portfolio` name is a workspace label, not the demo or repository title.
+
+Root forwarding scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm test:e2e`. Use the pinned pnpm version for all commands. See the [storefront notes](apps/storefront/README.md) and [foundation verification](playbooks/01-rich-storefronts/evidence/cookbook-03/verification.md).
+
+## Hosting and repository handoff
+
+Netlify is the agreed deployment target for the shared storefront. The [site configuration](apps/storefront/netlify.toml) is prepared, with setup instructions in the storefront notes. Its hosted adapter/build and live behavior remain unverified; nothing has been deployed yet.
+
+Develop in `musebe/cloudinary-visual-commerce` for now, then hand the code over to Cloudinary's repository. Confirm the destination repository and access before changing remotes, transferring ownership or pushing there. Keep media credits, the verified lockfile, reproduction instructions and cookbook evidence with the source. No repository transfer or external push has been performed.
 
 ## Editorial planning
 
-The [campaign roadmap](https://docs.google.com/document/d/1IdK-QHx1NXRwjTjd5hbeSzvxcNkvKBTiMMnemQHz_cg/edit?usp=drivesdk) is the source of truth for deadlines. The [first editorial brief](https://docs.google.com/document/d/1QKMVk6GxAP4m6v5JG008golI_AA56mdhztRrVh7tSe8/edit?usp=drivesdk) holds the detailed scope and research; Google Docs access may be required.
+The updated [first editorial brief](https://docs.google.com/document/d/1QKMVk6GxAP4m6v5JG008golI_AA56mdhztRrVh7tSe8/edit?usp=drivesdk), [main outline and agreed comments](https://docs.google.com/document/d/1nJz6ZNQ7xcgSV5LqFUV87GhONo_P65Hg8FSuuPYd3eU/edit) define the current scope. The [campaign roadmap](https://docs.google.com/document/d/1IdK-QHx1NXRwjTjd5hbeSzvxcNkvKBTiMMnemQHz_cg/edit?usp=drivesdk) includes older dates and wording that need reconciliation, not a new publication commitment. Google Docs access may be required.

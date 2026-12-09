@@ -17,6 +17,7 @@ out/
 dist/
 .output/
 .vercel/
+.netlify/
 *.tsbuildinfo
 
 # Test output

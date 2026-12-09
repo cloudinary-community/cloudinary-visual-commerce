@@ -1,6 +1,6 @@
 # Rich Storefronts That Convert More
 
-**Status:** Planning. One leader article and one shared storefront demo; companion cookbooks are separate focused tutorials.
+**Status:** Approved to begin, per Eugene's confirmation. Cookbook 3's foundation passes local lint, TypeScript, unit tests, production build and desktop/mobile browser checks. Benchmarks, videos and deployment remain pending.
 
 **Question:** Which product visuals should we add, and how do we keep the product page fast?
 
@@ -14,11 +14,13 @@ The article will connect the business case with a product-page audit, a media de
 
 | Cookbook | Planned proof |
 | --- | --- |
-| [1. Image format and quality](cookbooks/01-image-optimization.md) | Actual format, delivered bytes and visual detail |
-| [2. Product hero LCP](cookbooks/02-hero-lcp.md) | Hero request timing and LCP components |
-| [3. On-demand product video](cookbooks/03-on-demand-video.md) | When player scripts and video requests begin |
-| [4. Zoom and 360](cookbooks/04-zoom-and-360.md) | Viewer activation, ordered frames and interaction readiness |
-| [5. Responsive product images](cookbooks/05-responsive-images.md) | Selected source, delivered dimensions and bytes |
+| [3. Optimize your product images for speed](cookbooks/03-image-speed.md) | Same-layout original/optimized hero and grid, LCP, bytes and detail |
+| [4. Lazy-load and stream product video](cookbooks/04-product-video.md) | Poster-first loading and separate MP4/adaptive examples |
+| [2. Generate product video from images](cookbooks/02-image-to-video.md) | Server generation, persisted clip, human review and playback |
+| [5. Publish product media to your commerce platform](cookbooks/05-publish-media.md) | Approved-media handoff to correct Shopify products |
+| [1. Add 360 spin and zoom without slowing the page](cookbooks/01-product-gallery.md) | On-demand inspection, with 3D optional |
+
+Delivery order is C3 → C4 → C2 → C5 → C1; source numbers stay unchanged. Gallery remains last after Caroline's dependencies. Earlier topic-split files are retained as legacy planning notes, not five additional cookbooks. Playbook mapping: C3 Steps 1/3/6, C4 Step 3, C2 Step 4, C5 Step 5, C1 Steps 2/3.
 
 ## Supporting material
 
