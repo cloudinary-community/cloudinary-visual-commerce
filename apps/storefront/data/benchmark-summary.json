@@ -1,12 +1,272 @@
 {
-  "status": "pending",
-  "generatedAt": null,
-  "targetUrl": null,
-  "revision": null,
-  "environment": null,
-  "method": null,
-  "profiles": [],
-  "summaries": [],
-  "formats": [],
-  "rawHref": null
+  "status": "measured",
+  "generatedAt": "2026-12-09T21:59:22.185Z",
+  "targetUrl": "https://6b19cd25897b259a0f16afed--cloudinary-visual-commerce.netlify.app/",
+  "revision": "51d895235ccbab1e8c7108b02a21dbcc47b4924b",
+  "environment": {
+    "browser": "159.0.8154.6",
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "method": {
+    "runsPerGroup": 5,
+    "observationWindowMs": 10000,
+    "navigationTimeoutMs": 45000,
+    "interaction": "No scrolling or input. Fixed initial-viewport observation window from navigation initiation; commit delays can overrun the window and sampledAtMs records the actual cutoff.",
+    "lcp": "Last buffered LCP candidate at capture; laboratory observation, not field Core Web Vitals or a lifetime final LCP.",
+    "cold": "Fresh browser context and cleared browser HTTP cache; cache remains enabled. DNS, connections, host load and Cloudinary/hosting CDN cache are not controlled.",
+    "warm": "Second document navigation to the same mode in the same page/context immediately after its cold navigation. Cache flags are recorded, not assumed.",
+    "networkBytes": "Sum of CDP Network.loadingFinished encodedDataLength once per actual Cloudinary image request ID. Includes protocol/header overhead; zero from cache is not a zero-byte image. If duplicate image requests are canceled then recovered, timing can remain valid but exact total transfer is null; completedImageTransferBytes is only the observed finished-request subtotal.",
+    "encodedBodyBytes": "Sum of nonzero Resource Timing encodedBodySize once per selected URL, not per image element. A separately named payload-size view, not network transfer. Missing/redacted sizes are null.",
+    "failures": "All attempts retained. Failed/unfinished Next.js static assets also invalidate a sample. Incomplete runs have null totals and are excluded from medians; validRuns/totalRuns must accompany claims.",
+    "caveats": [
+      "No cache-busting query parameters and no CDN purge; first derivative generation may be included.",
+      "Browser emulation is not a physical phone or a controlled network appliance.",
+      "Initial-viewport workload only; lazy images not loaded by the browser are not forced to load.",
+      "No conversion lift or field Core Web Vitals inference.",
+      "Record the source commit/deploy alongside this file before publication."
+    ]
+  },
+  "profiles": [
+    {
+      "id": "mobile",
+      "label": "Throttled phone (emulated)",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "cpuSlowdown": 4,
+      "network": {
+        "latency": 150,
+        "downloadThroughput": 200000,
+        "uploadThroughput": 93750
+      }
+    },
+    {
+      "id": "desktop",
+      "label": "Fast desktop (emulated viewport)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "cpuSlowdown": 1,
+      "network": {
+        "latency": 0,
+        "downloadThroughput": -1,
+        "uploadThroughput": -1
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "profile": "mobile",
+      "mode": "original",
+      "cache": "cold",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 2692,
+        "loadMs": 2983.699999809265,
+        "ttfbMs": 597.2999999523163,
+        "heroRequestStartMs": 723.5999999046326,
+        "imageNetworkTransferBytes": 249825,
+        "imageEncodedBodyBytes": 248578,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    },
+    {
+      "profile": "mobile",
+      "mode": "original",
+      "cache": "warm",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 244,
+        "loadMs": 249.40000009536743,
+        "ttfbMs": 151.90000009536743,
+        "heroRequestStartMs": 189.5,
+        "imageNetworkTransferBytes": 0,
+        "imageEncodedBodyBytes": 248578,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    },
+    {
+      "profile": "mobile",
+      "mode": "optimized",
+      "cache": "cold",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 1204,
+        "loadMs": 2212.2999999523163,
+        "ttfbMs": 633.2999999523163,
+        "heroRequestStartMs": 731,
+        "imageNetworkTransferBytes": 98991,
+        "imageEncodedBodyBytes": 97739,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    },
+    {
+      "profile": "mobile",
+      "mode": "optimized",
+      "cache": "warm",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 264,
+        "loadMs": 277.40000009536743,
+        "ttfbMs": 159.90000009536743,
+        "heroRequestStartMs": 200.5,
+        "imageNetworkTransferBytes": 0,
+        "imageEncodedBodyBytes": 97739,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    },
+    {
+      "profile": "desktop",
+      "mode": "original",
+      "cache": "cold",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 804,
+        "loadMs": 1346.1999998092651,
+        "ttfbMs": 556.6000001430511,
+        "heroRequestStartMs": 649.6000001430511,
+        "imageNetworkTransferBytes": 512571,
+        "imageEncodedBodyBytes": 510622,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    },
+    {
+      "profile": "desktop",
+      "mode": "original",
+      "cache": "warm",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 200,
+        "loadMs": 197.60000014305115,
+        "ttfbMs": 151.90000009536743,
+        "heroRequestStartMs": 174.5,
+        "imageNetworkTransferBytes": 0,
+        "imageEncodedBodyBytes": 510622,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    },
+    {
+      "profile": "desktop",
+      "mode": "optimized",
+      "cache": "cold",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 852,
+        "loadMs": 1357.7000000476837,
+        "ttfbMs": 630.5,
+        "heroRequestStartMs": 750.1000001430511,
+        "imageNetworkTransferBytes": 112642,
+        "imageEncodedBodyBytes": 100312,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    },
+    {
+      "profile": "desktop",
+      "mode": "optimized",
+      "cache": "warm",
+      "validRuns": 5,
+      "totalRuns": 5,
+      "medians": {
+        "lcpMs": 276,
+        "loadMs": 278.5,
+        "ttfbMs": 231.29999995231628,
+        "heroRequestStartMs": 251.79999995231628,
+        "imageNetworkTransferBytes": 0,
+        "imageEncodedBodyBytes": 100312,
+        "cls": 0
+      },
+      "metricSamples": {
+        "lcpMs": 5,
+        "loadMs": 5,
+        "ttfbMs": 5,
+        "heroRequestStartMs": 5,
+        "imageNetworkTransferBytes": 5,
+        "imageEncodedBodyBytes": 5,
+        "cls": 5
+      }
+    }
+  ],
+  "formats": [
+    "image/jpeg",
+    "image/jxl"
+  ],
+  "rawHref": "/benchmarks/cookbook-03-6b19cd25897b259a0f16afed.json"
 }

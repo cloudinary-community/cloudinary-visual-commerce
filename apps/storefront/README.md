@@ -1,6 +1,6 @@
 # Storefront demo
 
-**Status:** Cookbook 3 now includes passive visit measurements, JSON export, a deferred detail comparison, five isolated failure/fix examples and a runnable plain-HTML alternative. The previous checkpoint is [live on Netlify](https://cloudinary-visual-commerce.netlify.app); each new deploy is verified separately. Controlled benchmark publication and recordings are tracked in the evidence record, not inferred from this feature list.
+**Status:** Cookbook 3 includes passive visit measurements/export, image-body size badges, a deferred detail comparison, five isolated failure/fix examples and runnable plain HTML. The controlled production benchmark completed all 40 attempts; [results and limitations](../../playbooks/01-rich-storefronts/evidence/cookbook-03/results.md) include slower warm-cache/desktop findings, not only the improved cold-phone sample. Each Netlify presentation deploy is verified separately. Recordings remain pending.
 
 ## Stack
 

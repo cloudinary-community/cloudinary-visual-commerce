@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import benchmark from "../../data/benchmark-summary.json" with { type: "json" };
 
 test("loads the real product and switches delivery with a full navigation", async ({ page }) => {
   const proxiedImages: string[] = [];
@@ -30,6 +31,7 @@ test("loads the real product and switches delivery with a full navigation", asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   const hero = page.locator("[data-hero-image=true]");
   await expect.poll(() => hero.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator("[data-image-body-size]").first()).toContainText(/Encoded body: \d+\.\d+ KiB/);
   expect(await hero.getAttribute("srcset")).toContain("f_auto");
   expect(await hero.getAttribute("srcset")).toContain("q_auto");
   expect(await hero.getAttribute("srcset")).toContain("c_limit");
@@ -112,4 +114,21 @@ test("supports keyboard mode switching and preserves image space", async ({ page
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/original/);
   await expect(page.getByRole("link", { name: "Original", exact: true })).toHaveAttribute("aria-current", "page");
+});
+
+test("serves the recorded benchmark and its complete raw evidence", async ({ page }) => {
+  test.skip(benchmark.status !== "measured", "No dataset has been published for this checkpoint.");
+  await page.goto("/optimized");
+  await expect(page.getByRole("heading", { name: "Recorded lab comparison", exact: true })).toBeVisible();
+  await expect(page.getByRole("table", { name: "mobile controlled benchmark medians", exact: true })).toBeVisible();
+  await expect(page.getByRole("table", { name: "desktop controlled benchmark medians", exact: true })).toBeVisible();
+  const download = page.getByRole("link", { name: "Download all raw attempts (JSON)" });
+  await expect(download).toHaveAttribute("href", benchmark.rawHref!);
+  const response = await page.request.get(benchmark.rawHref!);
+  expect(response.status()).toBe(200);
+  const data = await response.json();
+  expect(data.runs).toHaveLength(40);
+  expect(data.provenance.revision).toBe(benchmark.revision);
+  await expect(page.getByRole("link", { name: "Open measured deployment" })).toHaveAttribute("href", benchmark.targetUrl!);
+  await expect(page.getByText("No benchmark runs published yet.", { exact: false })).toHaveCount(0);
 });

@@ -77,3 +77,21 @@ All three source URLs decoded at 1000 × 1000 pixels. Responsive candidates are 
 The requested Cloudinary skills pack was used through `cloudinary-next`, `cloudinary-docs` and `cloudinary-transformations`. The [AI workflow](ai-workflow.md) records the prompt, implementation and validation boundary; no account MCP operation is falsely claimed. [Media Inspector cross-check instructions](media-inspector.md) are prepared, but Eugene's extension report has not yet been inspected.
 
 Recordings, narration, captions, transcript exports and uploads remain pending. The isolated tutorial studio doctor passed tools and macOS permissions; that is not evidence of a recording or authenticated voice generation. Browser tests and benchmark runs use clean contexts, not personal browser sessions.
+
+## Production benchmark checkpoint
+
+Measured deploy `6b19cd25897b259a0f16afed`, source `51d895235ccbab1e8c7108b02a21dbcc47b4924b`, passed all 18 desktop/mobile browser cases. The first production test attempt exposed Netlify's extensionless HTML-link normalization, not an image/CSS failure; the test now accepts both valid URL forms while requiring a document navigation. The complete production suite then passed.
+
+The independent benchmark completed 40/40 valid attempts with zero request-accounting warnings. Five attempts per profile/mode/cache group are retained. The hero was LCP in all 40. [Results](results.md) include observed regressions, initial-viewport workload differences, actual MIME and cache limitations. Fifteen Vitest checks pass, including recomputing the published medians from the raw dataset; six standalone runner checks pass.
+
+A separate real-engine check decoded all four optimized image elements in Chromium 148.0.7778.96 and observed image/avif responses, while the controlled Chromium 159 benchmark observed image/jxl. This was not a user-agent spoof, a physical-phone test, a full browser matrix or a cross-browser speed benchmark.
+
+Subsequent presentation changes add the recorded summary/raw download and visible image-body badges. Their live visit readings are separate from the frozen measurement deployment. The source revision and measured-deploy link remain visible so later UI changes do not silently relabel the old measurements.
+
+## Final live presentation verification
+
+Production deploy `6b19cfb08b93627c02afa753` is ready at the existing demo URL. All **20** desktop/mobile browser cases passed against production, including the visible byte badges, measured tables, raw JSON download/provenance, safe error/retry, native navigation, lab and JavaScript-free HTML. The Node 24 browser-test loader initially required an explicit JSON import attribute; after that harness correction the complete suite passed. Lint, TypeScript, 15 Vitest tests, six runner checks and the production build also pass.
+
+Desktop, phone, result-table and equal-scale detail screenshots were captured from the live demo and visually inspected. The same laces/texture crop appears at equal geometry in both detail panels; this is a visual review, not a quantified quality score. Screenshots are local diagnostic artifacts under `/private/tmp/c3-final-*.png`, not committed permanent media or a completed video.
+
+The live demo remains noindex. The complete written cookbook, recorded walkthrough, captions, transcripts, posters and account media uploads are not completed by this checkpoint. A [395-second recording storyboard](recordings/storyboard.md) is prepared; explicit approval is still required immediately before account uploads or media publication.

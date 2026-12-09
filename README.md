@@ -2,7 +2,7 @@
 
 Code, playbooks and implementation cookbooks for richer retail experiences with Cloudinary.
 
-**Status:** Cookbook 3 is being expanded on the [Netlify demo](https://cloudinary-visual-commerce.netlify.app) under Cloudinary Corporate Marketing: original/optimized product views, live measurements/export, detail inspection, failure/fix experiments and a plain-HTML alternative. The [verification record](playbooks/01-rich-storefronts/evidence/cookbook-03/verification.md) distinguishes tested features, published benchmarks and pending recordings.
+**Status:** Cookbook 3's [live Netlify demo](https://cloudinary-visual-commerce.netlify.app) includes original/optimized views, visible file-size badges, live measurements/export, recorded benchmarks with all 40 raw attempts, detail inspection, failure/fix experiments and plain HTML. All 20 desktop/mobile browser cases pass against production. The [verification record](playbooks/01-rich-storefronts/evidence/cookbook-03/verification.md) distinguishes the completed build and evidence from the pending written cookbook and recordings.
 
 ## Start here
 

@@ -5,6 +5,7 @@ import { CldImage } from "next-cloudinary";
 
 import { CLOUDINARY_CLOUD_NAME, type ProductAsset } from "@/lib/products";
 import type { DeliveryMode } from "@/lib/delivery";
+import { formatBodySize } from "@/lib/performance";
 
 type ProductImageProps = {
   asset: ProductAsset;
@@ -15,6 +16,7 @@ type ProductImageProps = {
 
 export function ProductImage({ asset, mode, sizes, hero = false }: ProductImageProps) {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [bodyBytes, setBodyBytes] = useState<number | null>(null);
 
   return (
     <div className="relative aspect-square overflow-hidden rounded-2xl bg-image" data-image-state={status}>
@@ -44,7 +46,11 @@ export function ProductImage({ asset, mode, sizes, hero = false }: ProductImageP
           loading={hero ? "eager" : "lazy"}
           fetchPriority={hero ? "high" : "auto"}
           className="object-contain"
-          onLoad={() => setStatus("ready")}
+          onLoad={(event) => {
+            const entries = performance.getEntriesByName(event.currentTarget.currentSrc, "resource") as PerformanceResourceTiming[];
+            setBodyBytes(entries.find((entry) => entry.encodedBodySize > 0)?.encodedBodySize ?? null);
+            setStatus("ready");
+          }}
           onError={() => {
             setStatus("error");
             // This UI owns retries; stop the SDK's processing-image polling.
@@ -54,6 +60,7 @@ export function ProductImage({ asset, mode, sizes, hero = false }: ProductImageP
           data-hero-image={hero ? "true" : undefined}
         />
       )}
+      {status === "ready" ? <span className="pointer-events-none absolute bottom-3 left-3 right-3 w-fit max-w-[calc(100%_-_24px)] rounded-lg border border-line bg-white/95 px-3 py-2 text-xs font-medium tabular-nums" data-image-body-size>Encoded body: {formatBodySize(bodyBytes)}</span> : null}
     </div>
   );
 }

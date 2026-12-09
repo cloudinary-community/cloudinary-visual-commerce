@@ -8,7 +8,7 @@ export function BenchmarkResults() {
   const groups = summary.summaries as BenchmarkGroup[];
   return <div className="mt-6">
     <h3 className="text-xl font-semibold">Recorded lab comparison</h3>
-    <p className="mt-3 text-xs leading-6 text-ink-muted">{summary.generatedAt ? new Date(summary.generatedAt).toLocaleString("en-GB", { timeZone: "Africa/Nairobi", dateStyle: "medium", timeStyle: "short" }) : ""} EAT · Chromium {(summary.environment as { browser: string } | null)?.browser} · medians of five attempts per mode, device and browser-cache state. Measured before scrolling or input; no video recorder or extensions ran alongside the tests.</p>
+    <p className="mt-3 text-xs leading-6 text-ink-muted">{summary.generatedAt ? new Date(summary.generatedAt).toLocaleString("en-GB", { timeZone: "Africa/Nairobi", dateStyle: "medium", timeStyle: "short" }) : ""} EAT · Chromium {(summary.environment as { browser: string } | null)?.browser} · repeated-run medians per mode, device and browser-cache state (sample counts shown below). Measured before scrolling or input; no video recorder or extensions ran alongside the tests.</p>
     <div className="mt-5 space-y-6">
       {["mobile", "desktop"].map((profile) => <div key={profile} className="rounded-xl border border-line bg-white p-4 sm:p-5">
         <h4 className="font-semibold">{profile === "mobile" ? "Throttled phone (emulated)" : "Fast desktop viewport"}</h4>
@@ -39,7 +39,7 @@ export function BenchmarkResults() {
         </details>
       </div>)}
     </div>
-    <p className="mt-4 text-xs leading-6 text-ink-muted">Payloads sum the exposed encoded bodies once per loaded selected URL, not per image element. This is file size, not total network traffic. Request-ID network totals are separate and remain unavailable when canceled requests prevent exact accounting. Cold means a fresh browser context and cleared browser HTTP cache, not a cold CDN. Warm means a second navigation in the same context. Zero network transfer can mean caching, never a zero-byte image.</p>
+    <p className="mt-4 text-xs leading-6 text-ink-muted">Payloads sum the exposed encoded bodies once per loaded selected URL, not per image element. This is file size, not total network traffic. Unloaded lazy views are not counted; phone and desktop initial-viewport workloads differ. Request-ID network totals are separate and remain unavailable when canceled requests prevent exact accounting. Cold means a fresh browser context and cleared browser HTTP cache, not a cold CDN. Warm means a second navigation in the same context. Zero network transfer can mean caching, never a zero-byte image.</p>
     <p className="mt-3 text-xs leading-6 text-ink-muted">These are lab observations of this public-URL baseline, not field Core Web Vitals, conversion results, or proof about account-level default optimizations. Network, host and CDN conditions vary. Both improvements and regressions are retained.</p>
     <div className="mt-3 flex flex-wrap gap-x-6">
       {summary.rawHref ? <a className="inline-flex min-h-11 items-center text-sm font-semibold text-brand" href={summary.rawHref} download>Download all raw attempts (JSON) ↓</a> : null}
@@ -58,5 +58,6 @@ function formatPair(before: BenchmarkGroup | undefined, after: BenchmarkGroup | 
 }
 
 function Change({ percent }: { percent: number }) {
+  if (Math.abs(percent) < 0.05) return <span className="mt-1 block text-xs font-semibold">No change at this precision</span>;
   return <span className="mt-1 block text-xs font-semibold">{Math.abs(percent).toFixed(1)}% {percent < 0 ? "lower" : "higher"}</span>;
 }

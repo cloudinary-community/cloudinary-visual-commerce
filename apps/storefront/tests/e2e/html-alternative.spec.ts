@@ -30,7 +30,8 @@ test("plain HTML delivers responsive images without framework scripts or proxies
   for (const image of await page.locator("[data-product-image]:not([data-hero-image])").all()) {
     await expect(image).toHaveAttribute("loading", "lazy");
   }
-  const navigation = page.waitForRequest((request) => request.isNavigationRequest() && request.url().endsWith("/image-speed-html/original.html"));
+  // Netlify's HTML processing may normalize .html links to extensionless URLs.
+  const navigation = page.waitForRequest((request) => request.isNavigationRequest() && /\/image-speed-html\/original(?:\.html)?$/.test(new URL(request.url()).pathname));
   await page.getByRole("link", { name: "Original", exact: true }).click();
   await navigation;
   await expect(page.getByRole("link", { name: "Original", exact: true })).toHaveAttribute("aria-current", "page");
@@ -52,7 +53,7 @@ test("plain HTML remains runnable with JavaScript disabled", async ({ browser, b
   const hero = page.locator("[data-hero-image]");
   await expect.poll(() => hero.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await page.getByRole("link", { name: "Original", exact: true }).click();
-  await expect(page).toHaveURL(/\/image-speed-html\/original\.html$/);
+  await expect(page).toHaveURL(/\/image-speed-html\/original(?:\.html)?$/);
   await expect(page.getByRole("link", { name: "Original", exact: true })).toHaveAttribute("aria-current", "page");
   await context.close();
 });
