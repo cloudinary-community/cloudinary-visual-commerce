@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "benchmark": "node scripts/benchmark.mjs",
+    "test:benchmark": "node --test scripts/benchmark.test.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

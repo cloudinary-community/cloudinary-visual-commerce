@@ -1,14 +1,14 @@
 # Cookbook 3: Optimize your product images for speed with Cloudinary
 
-Build order 1 of 5. Playbook Steps 1/3/6. Working draft target: December 9, 2026, subject to verification and review. The foundation passes local build, lint, TypeScript, unit and desktop/mobile browser checks. Benchmarks, standalone HTML, failure demonstrations, recordings and the written draft are later checkpoints. See the [verification record](../evidence/cookbook-03/verification.md).
+Build order 1 of 5. Playbook Steps 1/3/6. The original working-draft target was December 9, 2026; implementation continued December 10, with verification and editorial review still required. Live visit measurements, JSON export, detail comparison, the standalone HTML example and five failure/fix experiments are implemented. Controlled benchmark results and recording status are tracked separately. See the [verification record](../evidence/cookbook-03/verification.md).
 
 1. **Why it matters.** Help phone shoppers see the product sooner without losing useful detail. Keep this about first impressions, not Gallery inspection.
 2. **What you need.** Node 24, pnpm 10.34.5, shared storefront, verified public images and compatible SDK/framework versions; recorded browser/network/cache conditions. No API secret is needed for public delivery.
 3. **Build it.** Same-layout hero and grid, Original/Optimized full-navigation modes, CldImage automatic format/quality, responsive sizes/srcset and reserved space. Non-lazy prioritized hero; no double optimization.
 4. **Measure it.** Reusable runner for LCP breakdown, load-event timing, hero request start, actual Content-Type, bytes, selected sources and detail. Repeat runs, retain raw data and report medians with conditions in the embedded benchmark section. Support monthly review; results pending.
 5. **Break it on purpose.** Isolate lazy hero, competing carousel/video, missing/grid-inappropriate sizes, overcompression, double optimization, missing dimensions, older-browser format behavior and misleading fast-desktop tests. Show symptom and retest the fix.
-6. **Do it without Next.js.** Runnable HTML with Cloudinary widths, automatic format/quality, srcset/sizes, dimensions and high-priority non-lazy hero. Planned, not built yet.
-7. **Build it with your AI assistant.** Cloudinary MCP and AI-ready docs with the approved prompt; validate real generated changes, not assumed performance numbers.
+6. **Do it without Next.js.** Runnable HTML/CSS at `/image-speed-html/index.html`, with an original baseline at `original.html`: Cloudinary widths, automatic format/quality, srcset/sizes, dimensions and high-priority non-lazy hero. It works with JavaScript disabled and does not reuse Next.js timings as its own evidence.
+7. **Build it with your AI assistant.** Use the Cloudinary skills pack and current docs with the approved prompt. Include the MCP option where an account-connected operation is needed; this public-delivery build does not claim one. Validate generated changes, not assumed performance numbers. See the [actual workflow and prompt](../evidence/cookbook-03/ai-workflow.md).
 8. **Next steps.** Playbook Step 3, Step 1 baseline and Step 6 review connections, then Cookbook 4.
 
 ## Recording checkpoints

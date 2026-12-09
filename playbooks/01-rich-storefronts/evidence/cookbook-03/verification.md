@@ -58,3 +58,22 @@ The six desktop/mobile browser cases pass against production. Separate checks co
 Early attempts encountered service/DNS connection failures. A separate prebuilt upload then exposed a static-output path problem: server-rendered HTML and health returned 200 but compiled assets returned 404. The complete adapter build-and-deploy lifecycle fixed the issue; the final browser suite passes. Netlify-generated build trees are excluded from source lint/type checks and all state/authentication files remain ignored. Credentials are not recorded here.
 
 Automatic deployments still require authorizing GitHub and connecting [the organization repository](https://github.com/cloudinary-community/cloudinary-visual-commerce) to this existing Netlify project. Keep package directory `apps/storefront`, base at repository root and the committed build command/publish path. Do not create a duplicate site.
+
+## December 10 implementation checkpoint
+
+The following are implemented and locally exercised, not merely planned:
+
+- Named `ProductHero` and `ResponsiveProductImage` components, with prerendered `/original` and `/optimized` documents. Earlier query links redirect to them.
+- Passive visit measurements and JSON export, exposed/missing body and transfer sizes, actual selected URLs, viewport/DPR, provisional LCP, and an image-only LCP breakdown when attribution is valid.
+- On-demand same-scale detail comparison with error/retry states. It performs no initial benchmark image requests.
+- Five live broken/fixed lab cases, plus four explicitly manual DevTools investigations. The lab is separate from the main measured route.
+- Runnable HTML/CSS modes, including a JavaScript-disabled browser test, native priority/loading and dimension reservation.
+- Repeatable Chromium runner, raw attempts and per-metric valid sample counts. Production publication results remain a separate gate below.
+
+Validation before the final measurement deploy: 18 desktop/mobile Chromium cases passed, 13 Vitest unit cases passed, six runner unit checks passed, lint passed, and the production build passed. A concurrent test-output-directory collision produced one trace-cleanup failure in an earlier attempt; the entire suite passed with an isolated output directory. No application assertion failed in that collision.
+
+All three source URLs decoded at 1000 × 1000 pixels. Responsive candidates are capped at 1000px. This verifies delivered dimensions, not account defaults or media-use permission. Original mode is described as the public-URL baseline, not guaranteed untouched uploaded bytes.
+
+The requested Cloudinary skills pack was used through `cloudinary-next`, `cloudinary-docs` and `cloudinary-transformations`. The [AI workflow](ai-workflow.md) records the prompt, implementation and validation boundary; no account MCP operation is falsely claimed. [Media Inspector cross-check instructions](media-inspector.md) are prepared, but Eugene's extension report has not yet been inspected.
+
+Recordings, narration, captions, transcript exports and uploads remain pending. The isolated tutorial studio doctor passed tools and macOS permissions; that is not evidence of a recording or authenticated voice generation. Browser tests and benchmark runs use clean contexts, not personal browser sessions.

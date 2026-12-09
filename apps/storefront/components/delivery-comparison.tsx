@@ -4,7 +4,7 @@ const modes = ["original", "optimized"] as const;
 const settings = [
   { label: "Format & quality", original: "No SDK changes", optimized: "Automatic" },
   { label: "Image width", original: "No SDK resize", optimized: "Layout-matched" },
-  { label: "Delivered bytes", original: "Not measured yet", optimized: "Not measured yet" },
+  { label: "Delivered bytes", original: "Measured below ↓", optimized: "Measured below ↓" },
 ] as const;
 
 export function DeliveryComparison({ mode }: { mode: DeliveryMode }) {
@@ -43,7 +43,7 @@ export function DeliveryComparison({ mode }: { mode: DeliveryMode }) {
           ))}
         </tbody>
       </table>
-      <p className="mt-3 text-xs leading-6 text-ink-muted">Settings are compared here. Download sizes and savings still need to be measured.</p>
+      <p className="mt-3 text-xs leading-6 text-ink-muted">Settings are compared here. See this visit’s actual image-body sizes and the repeatable benchmark below.</p>
     </div>
   );
 }

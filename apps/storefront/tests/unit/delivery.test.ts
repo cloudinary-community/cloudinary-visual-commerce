@@ -5,7 +5,7 @@ import { assets, CLOUDINARY_CLOUD_NAME } from "../../lib/products";
 describe("delivery mode", () => {
   it("accepts the explicit original mode", () => expect(getDeliveryMode("original")).toBe("original"));
   it.each([undefined, "optimized", "invalid", ["original", "optimized"]])("defaults safely for %j", (value) => expect(getDeliveryMode(value)).toBe("optimized"));
-  it("uses separate navigation URLs", () => { expect(getModeHref("original")).toBe("/?mode=original"); expect(getModeHref("optimized")).toBe("/?mode=optimized"); });
+  it("uses separate navigation URLs", () => { expect(getModeHref("original")).toBe("/original"); expect(getModeHref("optimized")).toBe("/optimized"); });
   it("labels binary byte units", () => expect(formatBytes(1024)).toBe("1.0 KiB"));
 });
 

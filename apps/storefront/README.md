@@ -1,6 +1,6 @@
 # Storefront demo
 
-**Status:** Checkpoint 1 is [live on Netlify](https://cloudinary-visual-commerce.netlify.app). Lint, TypeScript, eight unit tests and the production build pass locally; six desktop/mobile browser checks pass against production. No benchmark savings or videos are claimed.
+**Status:** Cookbook 3 now includes passive visit measurements, JSON export, a deferred detail comparison, five isolated failure/fix examples and a runnable plain-HTML alternative. The previous checkpoint is [live on Netlify](https://cloudinary-visual-commerce.netlify.app); each new deploy is verified separately. Controlled benchmark publication and recordings are tracked in the evidence record, not inferred from this feature list.
 
 ## Stack
 
@@ -13,7 +13,7 @@ npx pnpm@10.34.5 install --frozen-lockfile
 npx pnpm@10.34.5 dev
 ```
 
-Visit http://127.0.0.1:3000. Compare `/?mode=original` and `/?mode=optimized`. The mode links are full navigations with the same product/layout, not prefetched client-side comparisons. No API keys, secrets, uploads or account configuration are required; the public demo cloud is intentionally fixed with its matching product IDs in `lib/products.ts`.
+Visit http://127.0.0.1:3000. Compare `/original` and `/optimized`. Both are prerendered documents using the same component and layout. Native links start full navigations, not prefetched client transitions. Older `/?mode=original` and `/?mode=optimized` links redirect to these routes. No API keys, secrets, uploads or account configuration are required; the public demo cloud is fixed with its matching product IDs in `lib/products.ts`.
 
 ## Build order
 
@@ -30,9 +30,31 @@ One application will support the first playbook's five cookbooks. Keep each feat
 
 Use controlled inputs and record browser, device, viewport, network and cache conditions. Preserve failures alongside successful runs. Demo measurements describe delivery behavior; customer conversion results come from separately cited case studies.
 
-The page contains a benchmark section but no results yet. Original mode uses `CldImage unoptimized`; account default optimizations must still be verified before calling a delivery untouched. Optimized mode uses automatic format/quality and layout-matched responsive sources directly from Cloudinary, not a second Next image-optimization pass. Both modes reserve image space and use `object-contain`; the hero is eager/high priority and supporting images are lazy.
+Original mode uses `CldImage unoptimized`; it is a public URL without SDK resize/format/quality transformations, not a claim about the uploaded file or account delivery defaults. Optimized mode uses automatic format/quality and layout-matched responsive sources directly from Cloudinary, not a second image-optimization pass. `ProductHero` is eager/high priority; `ResponsiveProductImage` keeps supporting images lazy. Both reserve space and use `object-contain`.
 
-The side-by-side table compares delivery settings, not measured outcomes, and highlights the selected mode with text as well as color. Each view separately labels its fixed original source size and its selected-mode delivered bytes. The latter remains `Not measured yet` until real measurement is implemented. No second image set or background measurement fetch is loaded for this comparison.
+The settings table highlights the selected mode with text and color. The passive panel reads LCP, hero request timing, encoded body sizes, transfer sizes, selected URLs, rendered widths and browser-exposed Content-Type. Missing or redacted sizes are unavailable, never zero-byte savings. One visit is not a controlled benchmark; its export is separate from repeated-run evidence. Per-image rows are not summed, because a reused URL can appear in more than one image element.
+
+All three source images were decoded as 1000 × 1000 pixels. Responsive candidates stop at 1000px because `c_limit` does not upscale. The on-demand center-crop comparison keeps scale and position equal and loads only after interaction, outside the initial benchmark workload.
+
+Additional routes:
+
+- `/lab`: five real broken/fixed experiments for grid sizes, missing sizes, lazy hero, over-compression and unreserved space. Four other risks have explicit manual DevTools checks, not simulated measured results.
+- `/image-speed-html/index.html` and `/image-speed-html/original.html`: working HTML/CSS examples with no JavaScript or framework dependency. Their timings are not interchangeable with Next.js benchmark results.
+
+Run the repeatable lab test against a production build in separate terminals:
+
+```bash
+pnpm --filter @visual-commerce/storefront start --port 3100
+```
+
+```bash
+pnpm --filter @visual-commerce/storefront benchmark --url http://127.0.0.1:3100 --runs 5 --output /tmp/cookbook-03-lab.json
+pnpm --filter @visual-commerce/storefront test:benchmark
+```
+
+See the [method and limitations](../../playbooks/01-rich-storefronts/evidence/cookbook-03/benchmark-method.md). The runner retains every attempt, actual MIME, browser-cache flags and unique request-ID accounting. Results include five runs per mode/device/cache group, not a single fast screenshot.
+
+The implementation uses the [Cloudinary skills pack](https://github.com/cloudinary-devs/skills): `cloudinary-next`, `cloudinary-transformations` and `cloudinary-docs`. They guide documented props, responsive delivery and official-reference checks. No account-management MCP operation was needed for these public assets. See the [AI workflow evidence](../../playbooks/01-rich-storefronts/evidence/cookbook-03/ai-workflow.md).
 
 Tailwind tokens use Cloudinary's observed website blue `#3F5FFF`, hover blue `#2640C2`, navy `#0C163B` and white. Supporting neutral colors are local choices. The password-protected brand manual has not been obtained, and no logo has been recreated. Source: https://cloudinary.com/wp-content/themes/cld-2021/assets/2022/css/global.css?ver=1.0.1
 

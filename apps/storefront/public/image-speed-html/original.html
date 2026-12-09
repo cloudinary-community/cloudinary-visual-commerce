@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="The original-file baseline for Cookbook 3's plain-HTML Cloudinary image delivery example.">
+    <title>Original product images — plain HTML | Cloudinary</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap">
+        <a class="wordmark" href="/">Cloudinary <span>&nbsp;/ Visual commerce</span></a>
+        <a href="/">Back to Next.js demo</a>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Cookbook 03 / Plain HTML</p>
+          <h1>Optimize your product images for speed</h1>
+          <p>The same product and layout, using HTML and CSS only. No framework, image proxy or JavaScript required.</p>
+        </div>
+        <nav class="mode-switch" aria-label="Image delivery mode">
+          <a href="./original.html" aria-current="page">Original</a>
+          <a href="./index.html">Optimized</a>
+        </nav>
+      </div>
+
+      <section class="product" aria-labelledby="product-title">
+        <div class="image-frame">
+          <img data-hero-image="true" data-product-image="three-quarter"
+            src="https://res.cloudinary.com/demo/image/upload/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter"
+            width="1000" height="1000" loading="eager" fetchpriority="high"
+            alt="Red running sneaker seen from a three-quarter angle">
+        </div>
+        <div class="product-copy">
+          <p class="eyebrow">Cloudinary sample product</p>
+          <h2 id="product-title">Red running sneaker</h2>
+          <p>A closer look at one product, from the full silhouette to the laces and texture. Images come directly from Caroline’s public Cloudinary demo set.</p>
+          <p class="note"><strong>Viewing Original.</strong> No resize, automatic-format or automatic-quality parameters are added to the image URLs. Every viewport receives the same original delivery URL, with no <code>srcset</code>. Cloudinary account delivery defaults still apply.</p>
+        </div>
+      </section>
+
+      <section class="views" aria-labelledby="views-title">
+        <p class="eyebrow">One product, three views</p>
+        <h2 id="views-title">Look at the detail.</h2>
+        <div class="grid">
+          <figure>
+            <div class="image-frame">
+              <img data-product-image="three-quarter"
+                src="https://res.cloudinary.com/demo/image/upload/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter"
+                width="1000" height="1000" loading="lazy" alt="Red running sneaker seen from a three-quarter angle">
+            </div>
+            <figcaption>Three-quarter view</figcaption>
+          </figure>
+          <figure>
+            <div class="image-frame">
+              <img data-product-image="studio"
+                src="https://res.cloudinary.com/demo/image/upload/docs/pgw_blog/red_sneaker/red_sneaker_7_studio"
+                width="1000" height="1000" loading="lazy" alt="Red running sneaker on a warm studio backdrop">
+            </div>
+            <figcaption>Studio view</figcaption>
+          </figure>
+          <figure>
+            <div class="image-frame">
+              <img data-product-image="detail"
+                src="https://res.cloudinary.com/demo/image/upload/docs/pgw_blog/red_sneaker/red_sneaker_6_detail"
+                width="1000" height="1000" loading="lazy" alt="Close-up of the red sneaker's laces and tongue">
+            </div>
+            <figcaption>Fine-detail view</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="method" aria-labelledby="method-title">
+        <h2 id="method-title">Use this without Next.js.</h2>
+        <p>View the page source to copy the complete, runnable markup. The hero has <code>loading="eager"</code> and <code>fetchpriority="high"</code>; supporting views are lazy-loaded. All images reserve square space. Optimized mode adds <code>c_limit</code>, <code>f_auto</code>, <code>q_auto</code> and layout-matched <code>srcset</code>/<code>sizes</code>.</p>
+        <p>Switching mode loads a new document. This page makes no performance-savings claim: the Next.js benchmark results cannot be reused as measurements of this HTML page. Check the actual response Content-Type, selected URL and bytes in DevTools.</p>
+        <div class="method-links">
+          <a href="https://cloudinary.com/documentation/responsive_html">Cloudinary responsive HTML guide ↗</a>
+          <a href="https://github.com/cloudinary-community/cloudinary-visual-commerce/tree/main/apps/storefront/public/image-speed-html">Read source and setup ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer><p class="wrap">Public sample media hosted by Cloudinary. Demonstration only; no checkout or invented conversion results.</p></footer>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 Code, playbooks and implementation cookbooks for richer retail experiences with Cloudinary.
 
-**Status:** Cookbook 3's foundation is [live on Netlify](https://cloudinary-visual-commerce.netlify.app) under Cloudinary Corporate Marketing. Local lint, TypeScript, eight unit tests and the production build pass; six desktop/mobile browser checks also pass against the deployed site. Benchmarks and recordings remain pending.
+**Status:** Cookbook 3 is being expanded on the [Netlify demo](https://cloudinary-visual-commerce.netlify.app) under Cloudinary Corporate Marketing: original/optimized product views, live measurements/export, detail inspection, failure/fix experiments and a plain-HTML alternative. The [verification record](playbooks/01-rich-storefronts/evidence/cookbook-03/verification.md) distinguishes tested features, published benchmarks and pending recordings.
 
 ## Start here
 

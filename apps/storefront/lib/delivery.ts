@@ -5,7 +5,7 @@ export function getDeliveryMode(value: string | string[] | undefined): DeliveryM
 }
 
 export function getModeHref(mode: DeliveryMode): string {
-  return `/?mode=${mode}`;
+  return `/${mode}`;
 }
 
 // These values describe the real max-w-6xl layout, not the full viewport.
