@@ -30,7 +30,7 @@ Open the [working HTML/CSS comparison](https://cloudinary-visual-commerce.netlif
 
 ## Next steps
 
-Save the Original run as your [product page baseline](../article.md). Repeat the same test conditions after template changes and during the monthly review. When adding product video, [keep playback off the initial request path](04-product-video.md).
+Save the Original run as your [product page baseline](../article.md). Repeat the same test conditions after template changes and during the monthly review. When adding product video, [load the player on demand](https://cloudinary.com/documentation/video_player_how_to_embed).
 
 ## References
 

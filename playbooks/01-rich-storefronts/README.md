@@ -6,10 +6,10 @@ Help shoppers evaluate a product without making them download every photo or vid
 - [Optimize your product images for speed](cookbooks/03-image-speed.md): prioritize the hero, size the grid for its layout and compare actual files and paint times in a runnable storefront.
 - [Measure image delivery](evidence/README.md): results, test conditions and checks you can repeat.
 
-## Explore other product media workflows
+## Related Cloudinary guides
 
 | If shoppers need to… | Start with… |
 | --- | --- |
-| Inspect another angle or close-up | [Add zoom and 360° spin](cookbooks/01-product-gallery.md) |
-| See how a product moves or fits | [Generate a short product video](cookbooks/02-image-to-video.md) and [load it on demand](cookbooks/04-product-video.md) |
-| See the latest approved product visuals | [Connect your product catalog and media library](cookbooks/05-publish-media.md) |
+| Inspect another angle or close-up | [Product Gallery zoom and 360° spin](https://cloudinary.com/documentation/product_gallery) |
+| See how a product moves or fits | [Image to Video API](https://cloudinary.com/documentation/image_to_video_reference) and [on-demand Video Player embeds](https://cloudinary.com/documentation/video_player_how_to_embed) |
+| See the latest approved product visuals | [Commerce integrations](https://cloudinary.com/documentation/integrations_commerce) |
