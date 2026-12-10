@@ -1,23 +1,12 @@
-# Rich Storefronts That Convert More
+# Plan rich product media for a faster storefront
 
-**Status:** Outline. This file reserves the leader article; the finished draft will be written from the verified demo and approved source material.
+Choose the media that answers a shopper's question, then measure the cost of delivering it. A photo may answer a color question. Zoom can reveal stitching. Video can show movement. The page does not have to fetch all three on arrival.
 
-## Planned outline
+1. **Set a baseline.** Choose a representative product page. Record image bytes, the Largest Contentful Paint (LCP) element, and the device, network and cache conditions.
+2. **Choose visuals by shopper need.** Start with a clear product image. Add detail, zoom or a spin set if customers need to inspect the product more closely.
+3. **Keep the initial page fast.** Prioritize the first product image, match responsive delivery to each layout, and defer heavier media. [Compare the same product in two delivery modes](cookbooks/03-image-speed.md).
+4. **Make useful media available for more products.** Try [image-to-video](cookbooks/02-image-to-video.md) where movement adds information. Review generated clips before using them.
+5. **Publish approved media to the right product.** [Connect your media and catalog](cookbooks/05-publish-media.md) using stable product identifiers. Check the resulting listing.
+6. **Repeat the same checks each month.** Assign an owner. Reuse the [benchmark method](evidence/cookbook-03/benchmark-method.md) after media or template changes. Track shopping outcomes separately from lab page speed.
 
-1. The business case for useful product visuals.
-2. Audit the current product page.
-3. Choose images, video, zoom or 360 by the shopper's unanswered question, product needs and delivery cost.
-4. Agree a media budget and ownership of page performance.
-5. Measure performance and business outcomes separately, with monthly review.
-6. Identify where additional rich media is not justified.
-7. Connect each decision to a working implementation cookbook.
-
-## Customer evidence
-
-- [Paul Smith](https://cloudinary.com/customers/paul-smith): main business example.
-- [Rapha](https://cloudinary.com/customers/rapha): main performance example.
-- [Marks & Spencer](https://cloudinary.com/customers/marks-and-spencer): short supporting example.
-
-Use these published Cloudinary customer stories as the primary sources for customer evidence. Attribute each result to its customer and preserve the original sales, conversion, page-performance or publishing metric. Report our demo measurements separately.
-
-[Playbook index](README.md)
+[Product media playbook](README.md)

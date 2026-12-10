@@ -1,14 +1,9 @@
-# Cookbook 2: Generate product video from images with Cloudinary
+# Generate product video from images with Cloudinary
 
-Build order 3 of 5. Playbook Step 4. Planned, not implemented. Present the capability with actual demo evidence, not a customer-proven AI result.
+Give shoppers a better view of movement or fit when a product photo alone isn't enough. See [Cloudinary's Image to Video API](https://cloudinary.com/documentation/image_to_video_reference) for access requirements and supported inputs.
 
-1. Why: Expand video coverage without a new shoot per product.
-2. Prerequisites: Approved image, access/credits, private server credentials, motion prompt and Cookbook 4 playback.
-3. Build: Server submission/polling, saved clip, human review and lazy playback. Reuse the approved clip in Gallery where suitable.
-4. Measure: Generation/review/approved-to-live time, sourced shoot baseline, fidelity, rendition, bytes and page impact.
-5. Break: Poor inputs, skipped review only in isolation, and autoplay. Never publicly publish an unreviewed result.
-6. Without Next.js: Runnable server HTTP submission/polling and HTML playback, without browser secrets.
-7. AI assistant: Explicit Cloudinary Video MCP prompt and review boundary.
-8. Next: Playbook Step 4, then Cookbook 3.
+1. Start with a product image cleared for use and describe the movement you want.
+2. Submit the generation job from a server and check its status there. Keep API credentials out of the browser.
+3. Review the finished clip for accurate product details before publishing it. Track how long it takes to move from source image to reviewed clip, as well as the delivered file size.
 
-Confirm current API duration limits and availability before implementation. Record the real generation/review/persisted playback path after testing.
+Use [on-demand playback](04-product-video.md) so the clip doesn't compete with the product image at page load.

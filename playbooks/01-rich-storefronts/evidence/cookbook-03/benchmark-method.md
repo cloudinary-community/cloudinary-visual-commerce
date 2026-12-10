@@ -54,6 +54,6 @@ Before publishing, inspect failed attempts, candidate selection, cache flags, ac
 
 ## Official source of truth
 
-Cloudinary implementation choices were checked against the [Cloudinary skills pack](https://github.com/cloudinary-devs/skills), the [Image and Video API documentation index](https://cloudinary.com/documentation/llms-image-and-video-apis.txt), [image optimization](https://cloudinary.com/documentation/image_optimization) and [responsive images](https://cloudinary.com/documentation/responsive_images), checked 2026-12-10. `f_auto` selects an available delivery format and `q_auto` applies automatic quality; response evidence still determines what was delivered. This runner observes the app and does not transform or upload an asset itself.
+See Cloudinary's [image optimization](https://cloudinary.com/documentation/image_optimization) and [responsive images](https://cloudinary.com/documentation/responsive_images) guides. `f_auto` selects an available delivery format and `q_auto` applies automatic quality. Read the response to see what was delivered. The runner observes image delivery without uploading assets.
 
 Measurement interfaces: [Chrome DevTools Network protocol](https://chromedevtools.github.io/devtools-protocol/tot/Network/), [LCP optimization and subparts](https://web.dev/articles/optimize-lcp), and [LayoutShift API](https://developer.mozilla.org/en-US/docs/Web/API/LayoutShift), checked 2026-12-10.

@@ -11,8 +11,8 @@ page adds `c_limit,w_<width>/f_auto/q_auto`, a width-descriptor `srcset` and a
 chooses a candidate using layout size, device-pixel ratio and its own policy;
 this is not a promise of one fixed selected width.
 
-The three Caroline PGW public demo assets match `lib/products.ts`. Isolated
-Chromium checks on December 10, 2026 verified all three originals are 1000×1000.
+The three Cloudinary sample images match the [source manifest](../../lib/products.ts).
+All three originals are 1000 × 1000 pixels.
 Candidates stop at 1000 pixels: `c_limit` never upscales, so claiming a larger
 width descriptor would misdescribe the output. Explicit width and height
 reserve image space. Only the hero is eager/high priority; grid images are lazy.

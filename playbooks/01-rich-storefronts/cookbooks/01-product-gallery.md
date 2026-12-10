@@ -1,14 +1,9 @@
-# Cookbook 1: Add 360 spin and zoom without slowing the page with Cloudinary
+# Add 360° spin and zoom without slowing the product page
 
-Build order 5 of 5. Playbook Steps 2/3. Planned, not implemented. Deliver last after Caroline's post, released cloudinary-storefront skill and media access. Reconfirm the prior January 6, 2027 publication plan. 3D is optional.
+Let shoppers inspect angles and fine detail without preloading every frame. Start with [Cloudinary Product Gallery](https://cloudinary.com/documentation/product_gallery).
 
-1. Why: Answer inspection questions without eager heavy viewers.
-2. Prerequisites: Verified images/video/spin, shared tag, sortable IDs and client-side resource lists; optional zipped 3D model.
-3. Build: Gallery images/video/zoom/spin, images-only preload and decision-guide product-tier media rules. Reuse approved generated video; keep optional 3D small.
-4. Measure: Before/after activation requests, viewer readiness and frame order; optional 3D measured separately.
-5. Break: Misordered frames, unavailable lists only in isolated/approved tests, and excess preload. Show fixes.
-6. Without Next.js: Working remote-script/container HTML, separate Next.js client initialization/cleanup.
-7. AI assistant: Released cloudinary-storefront, Cloudinary MCP and AI-ready docs; validate output without implicit account changes.
-8. Next: Playbook Steps 2/3 and Cookbook 2.
+1. Prepare product photos and an ordered spin set. Use a shared tag and public IDs that sort in frame order. Check the Gallery requirements for serving a tag-based list.
+2. Show the primary image first. Configure zoom and spin, then check which files the browser requests before and after each viewer opens. Add 3D only where it answers a shopper question.
+3. Verify frame order, keyboard controls, and what happens if an asset is missing. Use the documented JavaScript embed for a storefront without Next.js.
 
-Link Caroline's post for feature/accessibility overview; focus this cookbook's recording and writing on implementation, loading evidence and mistakes/fixes.
+If a short clip explains the product better than a spin, see [on-demand product video](04-product-video.md).

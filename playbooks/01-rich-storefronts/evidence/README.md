@@ -1,16 +1,10 @@
-# Evidence
+# Image delivery measurements
 
-**Status:** The [Cookbook 3 foundation](cookbook-03/verification.md) is locally verified. Browser screenshots were inspected as interface checks, not benchmark evidence. No benchmark results, published recordings or deployed-site measurements have been collected.
+Use these materials to inspect and repeat the product image comparison:
 
-For each completed feature, record:
+- [Results](cookbook-03/results.md): 40 controlled attempts across phone and desktop profiles, with cold and warm browser caches.
+- [Method](cookbook-03/benchmark-method.md): commands, test conditions, metric definitions and interpretation.
+- [Verification](cookbook-03/verification.md): what the code and browser tests check.
+- [Media Inspector](cookbook-03/media-inspector.md): compare delivery responses in your own browser.
 
-- Capture date, source-code commit and software versions.
-- Product/media inputs, provenance and applicable transformations.
-- Browser, viewport, device pixel ratio, network and cache conditions.
-- Reproduction commands and metric definitions.
-- Raw run data, failures, exclusions and summary statistics.
-- Screenshots or request traces that support the article's claims.
-
-The current plan uses five runs per browser-cache state, with CDN state recorded separately. Report medians and delivered bytes alongside visual-detail review. Laboratory timings do not establish field Core Web Vitals or a conversion lift.
-
-[Playbook index](../README.md)
+A lab run helps you find delivery bottlenecks under known conditions. It does not measure field Core Web Vitals or conversion.

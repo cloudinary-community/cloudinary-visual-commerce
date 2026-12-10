@@ -1,14 +1,9 @@
-# Cookbook 4: Lazy-load and stream product video with Cloudinary
+# Lazy-load and stream product video with Cloudinary
 
-Build order 2 of 5. Playbook Step 3. Planned, not implemented. Use the direct Cloudinary Video Player for the agreed lazy-player story, not eagerly loaded CldVideoPlayer.
+Show a poster first so shoppers can choose whether to watch. Use the [Cloudinary Video Player embed guide](https://cloudinary.com/documentation/video_player_how_to_embed) to defer the player until click or viewport entry.
 
-1. Why: Product video should help without holding up the initial page.
-2. Prerequisites: Verified video, poster, captions, player version and module access.
-3. Build: Separate click/scroll activation and MP4 breakpoints versus adaptive HLS/DASH without breakpoints.
-4. Measure: Poster, loader, player and media bytes/timing before/after activation. Check selected rendition; do not claim an assumed 4 KB result.
-5. Break: Autoplay, eager player and oversized poster; show fixes.
-6. Without Next.js: Complete pinned HTML/CSS/JavaScript example.
-7. AI assistant: Tested prompt using Cloudinary MCP and docs.
-8. Next: Playbook Step 3, then Cookbook 5.
+1. Prepare a sized poster and captions where needed. Give the player accessible controls.
+2. Choose an MP4 with width breakpoints or an adaptive stream. Configure and test them separately so you can see which file or rendition is selected.
+3. Inspect requests and transferred bytes before and after activation. Compare with eager loading to see whether the player or media competes with the product image.
 
-Record the activation/network walkthrough after verification. Generation stays in Cookbook 2.
+See [image delivery](03-image-speed.md) to prioritize the hero, and [image-to-video](02-image-to-video.md) if you need a clip for the product.

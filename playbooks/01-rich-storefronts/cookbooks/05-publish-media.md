@@ -1,14 +1,9 @@
-# Cookbook 5: Publish product media to your commerce platform with Cloudinary
+# Publish product media to your commerce platform with Cloudinary
 
-Build order 4 of 5. Playbook Step 5. Planned, not implemented. Start with a Shopify development store and native connector.
+Connect approved assets to the right listings without uploading the same media by hand. Choose a connector that matches your catalog and publishing workflow from [Cloudinary's commerce integrations](https://cloudinary.com/documentation/integrations_commerce).
 
-1. Why: Close the approved-to-live gap without repeated manual uploads.
-2. Prerequisites: Store, products, approved media, product IDs and confirmed connector/MediaFlows plans/access.
-3. Build: Product-ID tags/metadata, native connector and an approval-to-product workflow.
-4. Measure: Actual approval-to-live time, manual steps removed and correct product/media matches.
-5. Break: Wrong tags, changed IDs and skipped approval in isolation; show replatform carryover/remapping.
-6. Without Next.js: Native Shopify setup; explain platform-specific alternatives without a second integration build.
-7. AI assistant: Tested mapping/workflow prompt with Cloudinary MCP and docs.
-8. Next: Playbook Step 5; broader channel stories stay separate.
+1. Save the commerce product ID alongside each approved asset. Use that ID to match products rather than relying on file names.
+2. Configure and test the integration with a sample product before syncing a catalog. Shopify options include metadata matching through [Shopify AssetLink](https://cloudinary.com/documentation/integrations_commerce) and [MediaFlows Shopify blocks](https://cloudinary.com/documentation/mediaflows_block_reference#shopify).
+3. Verify the actual product listing, the order of its images and videos, and the time from approval to the updated page. Test what happens when an ID is missing or changes.
 
-Record the verified approval-to-live handoff. Customer image-loading figures do not establish publishing speed.
+This is a catalog publishing workflow. [Image delivery tests](03-image-speed.md) measure storefront speed separately.

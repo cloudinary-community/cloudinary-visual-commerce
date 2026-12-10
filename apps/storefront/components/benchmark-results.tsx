@@ -4,7 +4,7 @@ import { formatBytes } from "@/lib/delivery";
 import { comparableMetric, type BenchmarkGroup, type BenchmarkMetric } from "@/lib/benchmark";
 
 export function BenchmarkResults() {
-  if (summary.status !== "measured") return <div role="status" className="mt-5 rounded-xl border border-line bg-white px-5 py-4 text-sm font-medium">No benchmark runs published yet. No performance savings claimed.</div>;
+  if (summary.status !== "measured") return <div role="status" className="mt-5 rounded-xl border border-line bg-white px-5 py-4 text-sm font-medium">No recorded benchmark for this build. Use the benchmark method to compare your own runs.</div>;
   const groups = summary.summaries as BenchmarkGroup[];
   return <div className="mt-6">
     <h3 className="text-xl font-semibold">Recorded lab comparison</h3>
@@ -43,7 +43,6 @@ export function BenchmarkResults() {
     <p className="mt-3 text-xs leading-6 text-ink-muted">These are lab observations of this public-URL baseline, not field Core Web Vitals, conversion results, or proof about account-level default optimizations. Network, host and CDN conditions vary. Both improvements and regressions are retained.</p>
     <div className="mt-3 flex flex-wrap gap-x-6">
       {summary.rawHref ? <a className="inline-flex min-h-11 items-center text-sm font-semibold text-brand" href={summary.rawHref} download>Download all raw attempts (JSON) ↓</a> : null}
-      {summary.targetUrl ? <a className="inline-flex min-h-11 items-center text-sm font-semibold text-brand" href={summary.targetUrl}>Open measured deployment ↗</a> : null}
     </div>
     {summary.revision ? <p className="break-all text-xs leading-6 text-ink-muted">Measured source revision: {summary.revision}</p> : null}
   </div>;

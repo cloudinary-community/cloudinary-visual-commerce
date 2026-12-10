@@ -1,7 +1,5 @@
 # Cross-check with Cloudinary Media Inspector
 
-Eugene has the extension installed. Its results panel has not yet been inspected in this session. The extension list screenshot proves installation, not asset measurements.
-
 Use Cloudinary's [Media Inspector guide](https://cloudinary.com/documentation/media_inspector_browser_extension) to inspect the live demo:
 
 1. Open `/original` at a fixed browser size and DPR. Open Media Inspector and select the hero image or the full-page report.

@@ -10,6 +10,8 @@ test("plain HTML delivers responsive images without framework scripts or proxies
   });
   await page.goto("/image-speed-html/index.html");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Optimize your product images for speed");
+  const productIntro = page.getByText("Explore three views of the same sneaker, from the full silhouette to the laces and stitching.", { exact: true });
+  await expect(productIntro).toBeVisible();
   await expect(page.getByRole("link", { name: "Optimized", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,nofollow");
   const images = page.locator("[data-product-image]");
@@ -35,6 +37,7 @@ test("plain HTML delivers responsive images without framework scripts or proxies
   await page.getByRole("link", { name: "Original", exact: true }).click();
   await navigation;
   await expect(page.getByRole("link", { name: "Original", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(productIntro).toBeVisible();
   for (const image of await page.locator("[data-product-image]").all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBe(1000);

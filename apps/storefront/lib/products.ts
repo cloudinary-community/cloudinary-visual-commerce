@@ -10,9 +10,8 @@ export type ProductAsset = {
   verifiedOn: string;
 };
 
-// Source: Caroline's PGW draft. Read-only HEAD checks on December 9, 2026
-// verified these public URLs. Intrinsic dimensions remain to be inventoried;
-// the UI reserves its own square display space with fill + object-contain.
+// These Cloudinary sample images are 1000 × 1000 pixels. Original byte counts
+// describe source responses; the UI measures the selected response separately.
 export const assets: readonly ProductAsset[] = [
   {
     id: "three-quarter",

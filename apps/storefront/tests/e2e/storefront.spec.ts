@@ -15,6 +15,7 @@ test("loads the real product and switches delivery with a full navigation", asyn
   });
   await page.goto("/optimized");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Optimize your product images for speed");
+  await expect(page.getByText("Explore three views of the same sneaker, from the full silhouette to the laces and stitching.", { exact: true })).toBeVisible();
   await expect(page).toHaveTitle("Optimize your product images for speed with Cloudinary");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   const health = await page.request.get("/api/health");
@@ -117,7 +118,7 @@ test("supports keyboard mode switching and preserves image space", async ({ page
 });
 
 test("serves the recorded benchmark and its complete raw evidence", async ({ page }) => {
-  test.skip(benchmark.status !== "measured", "No dataset has been published for this checkpoint.");
+  test.skip(benchmark.status !== "measured", "This build does not include a recorded benchmark.");
   await page.goto("/optimized");
   await expect(page.getByRole("heading", { name: "Recorded lab comparison", exact: true })).toBeVisible();
   await expect(page.getByRole("table", { name: "mobile controlled benchmark medians", exact: true })).toBeVisible();
@@ -129,6 +130,7 @@ test("serves the recorded benchmark and its complete raw evidence", async ({ pag
   const data = await response.json();
   expect(data.runs).toHaveLength(40);
   expect(data.provenance.revision).toBe(benchmark.revision);
-  await expect(page.getByRole("link", { name: "Open measured deployment" })).toHaveAttribute("href", benchmark.targetUrl!);
-  await expect(page.getByText("No benchmark runs published yet.", { exact: false })).toHaveCount(0);
+  expect(data.provenance.measuredDeployment).toBe(benchmark.targetUrl);
+  await expect(page.getByRole("link", { name: "Reproduce the benchmark", exact: false })).toHaveAttribute("href", /\/benchmark-method\.md$/);
+  await expect(page.getByText("No recorded benchmark for this build.", { exact: false })).toHaveCount(0);
 });

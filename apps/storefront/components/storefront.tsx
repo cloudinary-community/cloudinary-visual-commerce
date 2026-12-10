@@ -33,9 +33,9 @@ export function Storefront({ mode }: { mode: DeliveryMode }) {
           <div className="py-2 md:py-5">
             <p className="eyebrow mb-3">Cloudinary sample product</p>
             <h2 id="product-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Red running sneaker</h2>
-            <p className="mt-4 text-base leading-7 text-ink-muted">A closer look at one product, from the full silhouette to the laces and texture. Images come directly from Caroline’s Cloudinary demo set.</p>
+            <p className="mt-4 text-base leading-7 text-ink-muted">Explore three views of the same sneaker, from the full silhouette to the laces and stitching.</p>
             <DeliveryComparison mode={mode} />
-            <p className="mt-4 text-xs leading-6 text-ink-muted">Demonstration only. No checkout, invented product claims or conversion results.</p>
+            <p className="mt-4 text-xs leading-6 text-ink-muted">The size badge shows the image file your browser received for this view.</p>
             <a href="#image-views" className="button-primary mt-6">Explore image views ↓</a>
           </div>
         </section>
@@ -74,7 +74,7 @@ export function Storefront({ mode }: { mode: DeliveryMode }) {
           <LiveMeasurements mode={mode} />
           <p className="mt-6 max-w-2xl text-sm leading-7 text-ink-muted">The repeatable benchmark compares separate page loads with identical device, network and cache settings. The current-visit panel above is not a controlled comparison.</p>
           <BenchmarkResults />
-          <a href="https://github.com/cloudinary-community/cloudinary-visual-commerce/tree/main/playbooks/01-rich-storefronts/evidence" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:text-brand-hover">Read the measurement plan ↗</a>
+          <a href="https://github.com/cloudinary-community/cloudinary-visual-commerce/blob/main/playbooks/01-rich-storefronts/evidence/cookbook-03/benchmark-method.md" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:text-brand-hover">Reproduce the benchmark ↗</a>
         </section>
 
         <DetailComparison />
@@ -86,7 +86,7 @@ export function Storefront({ mode }: { mode: DeliveryMode }) {
 
         <section aria-labelledby="method-title" className="mt-10 max-w-3xl">
           <h2 id="method-title" className="text-lg font-semibold">What changes between modes?</h2>
-          <p className="mt-3 text-sm leading-7 text-ink-muted">Original mode disables the SDK’s resizing, automatic format and automatic quality parameters. Optimized mode uses CldImage’s Cloudinary delivery and a sizes value matched to this layout. Account delivery defaults still apply; baseline settings must be verified before publishing comparisons. Switching modes performs a full page load so the next benchmark starts from a new navigation.</p>
+          <p className="mt-3 text-sm leading-7 text-ink-muted">Original mode uses the same Cloudinary image URLs at every viewport width, without SDK resizing or automatic format and quality parameters. Your Cloudinary delivery defaults still apply. Optimized mode adds automatic format and quality and lets the browser choose a width for this layout. Each switch starts a new page load.</p>
           <a href="https://cloudinary.com/documentation/nextjs_image_optimization_tutorial" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:text-brand-hover">Cloudinary’s image optimization guide ↗</a>
         </section>
       </main>
