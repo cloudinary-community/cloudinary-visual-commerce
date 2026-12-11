@@ -1,4 +1,19 @@
-# Product image delivery demo
+# Visual Commerce storefront demos
+
+See how image and video delivery choices change what shoppers download on a product page.
+
+## Product video on demand
+
+After starting the storefront, open [Product video](http://127.0.0.1:3000/product-video) and compare **Play on click** with **Eager player**. Both use the same electric-car clip and poster. In **Load when visible**, scrolling loads the player without playing the clip. **Adaptive streaming** uses HLS (HTTP Live Streaming) to choose from multiple renditions rather than selecting a single MP4 by width.
+
+- [Product video page](app/product-video): the comparison modes and customer-facing layout.
+- [LazyProductVideo](components/lazy-product-video.tsx): a fixed-size stage, captions and the before-and-after request panel.
+- [Cloudinary player setup](public/product-video/delivery.js): the pinned Video Player 4.1.7 CDN URLs, poster, lazy loading, and delivery options. The lightweight CDN entry loads the adaptive streaming module on demand. [Cloudinary Video Player documentation](https://cloudinary.com/documentation/video_player_how_to_embed) explains the setup.
+- [Plain HTML example](public/product-video-html/index.html): uses the same player and measurements without Next.js. Serve `apps/storefront/public` from an HTTP server, then open `/product-video-html/index.html`.
+
+For a cold-load comparison, open Chrome DevTools **Network**, enable **Disable cache**, and reload. Filter for `electric_car_video`, note the poster request, then press Play. Filter for `cloudinary-video-player` to compare the script downloads. The page reports completed transfers, not every request in progress, and does not use these readings to predict conversion or page speed.
+
+## Product image delivery
 
 Compare Cloudinary image delivery on a product page with a hero and a three-view grid. Both modes use the same product, image layout and loading priorities so you can see what resizing, format and quality change.
 

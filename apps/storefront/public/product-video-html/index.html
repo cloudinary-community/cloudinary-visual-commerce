@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>On-demand product video without Next.js | Cloudinary</title>
+    <link rel="stylesheet" href="../product-video/stage.css">
+    <link rel="stylesheet" href="./example.css">
+    <script type="module" src="../product-video/demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Cloudinary · Plain HTML and JavaScript</p>
+      <h1>Load product video on demand</h1>
+      <p>See the car in motion when you choose Play. Until then, the page shows a still frame.</p>
+      <nav aria-label="Video delivery options">
+        <a href="./index.html" data-html-mode="click">Play a short MP4</a>
+        <a href="?delivery=adaptive" data-html-mode="adaptive">Try adaptive streaming</a>
+      </nav>
+      <section aria-label="Electric car demo" data-product-video data-html-example="true">
+        <div class="product-video-stage" data-video-stage>
+          <img class="product-video-poster" width="2046" height="1080" fetchpriority="high"
+            src="https://res.cloudinary.com/demo/video/upload/so_3/c_limit,w_848/f_auto/q_auto/v1541410675/Product%20gallery%20demo/Rich%20content/Video/electric_car_video.jpg" alt="">
+          <video id="product-video" width="2046" height="1080" playsinline preload="none" aria-label="Electric car driving beside the coast"></video>
+          <span data-video-busy class="product-video-message" aria-hidden="true">Loading video…</span>
+          <span data-video-error class="product-video-message" aria-hidden="true">Player unavailable. Open the MP4 below.</span>
+        </div>
+        <p role="status" data-video-status class="sr-only">Loading the player controls…</p>
+        <p><a href="https://res.cloudinary.com/demo/video/upload/v1541410675/Product%20gallery%20demo/Rich%20content/Video/electric_car_video.mp4">Open the MP4 directly</a> if the player is unavailable. This clip has no audio. English captions describe the visuals.</p>
+        <details>
+          <summary>Read the video description</summary>
+          <p>A white electric sedan drives along a coastal road. Warm light catches the hood. The camera pulls ahead, and the car grows smaller against the rocky coast.</p>
+        </details>
+        <h2>What loads before Play?</h2>
+        <table class="product-video-phases">
+          <thead><tr><th scope="col">File type</th><th scope="col" data-before-play-label>Before Play</th><th scope="col">After Play</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Player JS</th><td><span data-video-metric="before-player">Checking…</span></td><td><span data-video-metric="after-player">Press Play</span></td></tr>
+            <tr><th scope="row">Video &amp; manifests</th><td><span data-video-metric="before-media">Checking…</span></td><td><span data-video-metric="after-media">Press Play</span></td></tr>
+          </tbody>
+        </table>
+        <dl>
+          <div><dt>Poster image</dt><dd data-video-metric="poster">Checking…</dd></div>
+          <div><dt>Rendered player width</dt><dd data-video-metric="slot">Waiting for layout</dd></div>
+          <div><dt>Requested delivery</dt><dd data-video-metric="selected">Waiting for playback</dd></div>
+          <div><dt>Decoded video dimensions</dt><dd data-video-metric="decoded">Waiting for playback</dd></div>
+        </dl>
+        <details id="network" data-video-network>
+          <summary>Open the request timeline</summary>
+          <p>The first 12 completed poster, player script, and media requests. Times are measured from navigation.</p>
+          <ul data-video-requests class="product-video-requests"><li>Waiting for requests to finish.</li></ul>
+        </details>
+        <p>Use your browser’s Network panel with cache disabled to compare first visits. Filter for <code>electric_car_video</code> to see the still and video, or <code>cloudinary-video-player</code> to see script downloads.</p>
+      </section>
+    </main>
+  </body>
+</html>
