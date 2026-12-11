@@ -55,6 +55,11 @@
   font: 600 .8125rem/1.35 system-ui, sans-serif;
 }
 
+.product-video-stage[data-player-trigger="viewport"] .cld-lazy-player { pointer-events: none; }
+.product-video-stage[data-player-trigger="viewport"] .cld-lazy-player .vjs-big-play-button { visibility: hidden; }
+
+.product-video-stage[data-player-state="loading"] [data-player-loading],
+.product-video-stage[data-player-state="error"] [data-video-error],
 .product-video-stage[data-video-state="starting"] [data-video-busy],
 .product-video-stage[data-video-state="error"] [data-video-error] {
   display: block;

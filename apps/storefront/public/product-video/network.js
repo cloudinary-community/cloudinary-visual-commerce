@@ -20,6 +20,7 @@ export function observeDelivery(root, stage, mode, autoplay) {
   const rows = details?.querySelector("[data-video-requests]");
   const supported = typeof PerformanceObserver !== "undefined" && PerformanceObserver.supportedEntryTypes.includes("resource");
   let playAt = Infinity;
+  let inViewAt = Infinity;
   let updatePending = false;
 
   function update() {
@@ -45,7 +46,7 @@ export function observeDelivery(root, stage, mode, autoplay) {
       : selectedWidth ? `${selectedWidth} px MP4 limit`
         : decoded ? "Original-width MP4" : "Waiting for Play");
     setLabel("decoded", video?.videoWidth ? `${video.videoWidth} × ${video.videoHeight} px` : "Waiting for Play");
-    if (details instanceof HTMLDetailsElement && details.open && rows) renderRequests(rows, resources, playAt, autoplay);
+    if (details instanceof HTMLDetailsElement && details.open && rows) renderRequests(rows, resources, { playAt, inViewAt, autoplay });
   }
 
   /** @param {string} key @param {string} value */
@@ -88,20 +89,25 @@ export function observeDelivery(root, stage, mode, autoplay) {
   details?.addEventListener("toggle", queueUpdate);
   update();
 
-  return () => {
-    if (autoplay || Number.isFinite(playAt)) return;
-    playAt = performance.now();
-    queueUpdate();
+  return {
+    markPlay() {
+      if (autoplay || Number.isFinite(playAt)) return;
+      playAt = performance.now();
+      queueUpdate();
+    },
+    markInView() {
+      inViewAt = performance.now();
+      queueUpdate();
+    },
   };
 }
 
 /**
  * @param {Element} list
  * @param {{entry: PerformanceResourceTiming, kind: string}[]} resources
- * @param {number} playAt
- * @param {boolean} autoplay
+ * @param {{playAt: number, inViewAt: number, autoplay: boolean}} phaseTimes
  */
-function renderRequests(list, resources, playAt, autoplay) {
+function renderRequests(list, resources, { playAt, inViewAt, autoplay }) {
   if (!resources.length) return;
   const fragment = document.createDocumentFragment();
   const ordered = [...resources].sort((a, b) => a.entry.startTime - b.entry.startTime);
@@ -111,7 +117,10 @@ function renderRequests(list, resources, playAt, autoplay) {
     const time = document.createElement("span");
     const file = new URL(entry.name).pathname.split("/").at(-1);
     name.textContent = file || kind;
-    const phase = autoplay ? "Automatic" : entry.startTime < playAt ? "Before Play" : "After Play";
+    let phase = "Before Play";
+    if (autoplay) phase = "Automatic";
+    else if (entry.startTime >= playAt) phase = "After Play";
+    else if (entry.startTime >= inViewAt) phase = "In view · before Play";
     const size = entry.transferSize || entry.encodedBodySize ? formatKiB(entry.transferSize) : "size hidden";
     time.textContent = `${phase} · ${Math.round(entry.startTime)} ms · ${size}`;
     item.append(name, time);

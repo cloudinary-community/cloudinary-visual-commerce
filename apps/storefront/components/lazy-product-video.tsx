@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { DIRECT_MP4, VIDEO, posterUrl, type VideoMode } from "@/public/product-video/delivery.js";
@@ -13,7 +14,7 @@ const metrics = [
 export function LazyProductVideo({ mode }: { mode: VideoMode }) {
   return (
     <div data-product-video data-scenario={mode} className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <section id="watch" aria-labelledby="video-title" className="min-w-0 scroll-mt-6">
+      <section id="watch" tabIndex={-1} aria-labelledby="video-title" className="min-w-0 scroll-mt-6">
         <Card>
           <CardHeader>
             <CardTitle><h2 id="video-title">Electric sedan on the coast</h2></CardTitle>
@@ -26,10 +27,13 @@ export function LazyProductVideo({ mode }: { mode: VideoMode }) {
               <img className="product-video-poster" src={posterUrl(mode)} alt="" width={VIDEO.width} height={VIDEO.height} loading={mode === "scroll" ? "lazy" : "eager"} fetchPriority={mode === "scroll" ? "low" : "high"} />
               {/* The Cloudinary player attaches the English WebVTT track when it initializes. */}
               <video id="product-video-player" width={VIDEO.width} height={VIDEO.height} preload="none" playsInline aria-label="Electric sedan driving along a coastal road" />
+              {mode === "scroll" && <span data-player-loading className="product-video-message" aria-hidden="true">Loading player controls…</span>}
               <span data-video-busy className="product-video-message" aria-hidden="true">Loading video…</span>
               <span data-video-error className="product-video-message" aria-hidden="true">Player unavailable. Open the MP4 below.</span>
             </div>
-            <p role="status" data-video-status className="sr-only">Loading the player controls…</p>
+            <p role="status" data-video-status className={cn(mode === "scroll" ? "mt-3 min-h-10 text-sm leading-5 text-muted-foreground" : "sr-only")}>
+              {mode === "scroll" ? "The player loads when the poster enters view. Video waits for Play." : "Loading the player controls…"}
+            </p>
             <p className="mt-3 text-xs leading-5 text-muted-foreground">English captions describe the visuals.</p>
             <p hidden data-reduced-motion className="mt-2 text-sm text-muted-foreground">Autoplay is disabled because your device prefers reduced motion.</p>
           </CardContent>

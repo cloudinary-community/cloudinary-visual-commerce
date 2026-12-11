@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LazyProductVideo } from "@/components/lazy-product-video";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { isVideoMode, VIDEO_MODES, type VideoMode } from "@/public/product-video/delivery.js";
 import "@/public/product-video/stage.css";
 
@@ -67,7 +68,7 @@ export default async function ProductVideoPage({ params }: { params: Promise<{ e
                 <AlertTitle>{modes[mode].label}{experiment ? " · Trade-off test" : ""}</AlertTitle>
                 <AlertDescription>{modes[mode].description}</AlertDescription>
               </Alert>
-              {hasBelowFoldVideo && <a href="#watch" className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">Jump to the video ↓</a>}
+              {hasBelowFoldVideo && <ScrollPlaybackGuide />}
             </div>
           </div>
         </div>
@@ -88,5 +89,31 @@ export default async function ProductVideoPage({ params }: { params: Promise<{ e
         </div>
       </main>
     </>
+  );
+}
+
+function ScrollPlaybackGuide() {
+  return (
+    <Card className="mt-4">
+      <CardHeader>
+        <CardTitle><h2>Bring the video into view</h2></CardTitle>
+        <CardDescription>The video sits below the first screen so you can see exactly when the player loads.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ol className="grid gap-4 sm:grid-cols-2">
+          <li className="flex items-start gap-2.5">
+            <Badge variant="secondary">1</Badge>
+            <div><p className="font-semibold">Scroll to the poster</p><p className="mt-1 leading-6 text-muted-foreground">The controls load when the poster enters view. The clip stays paused.</p></div>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <Badge variant="secondary">2</Badge>
+            <div><p className="font-semibold">Press Play</p><p className="mt-1 leading-6 text-muted-foreground">Now the browser requests the video. Watch the request panel change.</p></div>
+          </li>
+        </ol>
+      </CardContent>
+      <CardFooter>
+        <a href="#watch" className="button-primary gap-2">Scroll to the video <span aria-hidden="true">↓</span></a>
+      </CardFooter>
+    </Card>
   );
 }

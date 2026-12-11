@@ -16,7 +16,7 @@ export function keepPosterUntilPlayback(stage, status, markPlay) {
   }
 
   stage.addEventListener("click", (event) => {
-    const control = event.target instanceof Element && event.target.closest(".vjs-big-play-button, .vjs-play-control");
+    const control = event.target instanceof Element && event.target.closest(".vjs-big-play-button, .vjs-play-control, .cld-lazy-player video");
     if (!control) return;
     markPlay();
     if (stage.dataset.videoState === "playing") return;
@@ -31,7 +31,12 @@ export function keepPosterUntilPlayback(stage, status, markPlay) {
 
   stage.addEventListener("playing", (event) => {
     const video = event.target;
-    if (!(video instanceof HTMLVideoElement) || waitingForFrame || stage.dataset.videoState === "playing") return;
+    if (!(video instanceof HTMLVideoElement)) return;
+    if (stage.dataset.videoState === "playing") {
+      status.textContent = "Video is playing. English captions describe the visuals.";
+      return;
+    }
+    if (waitingForFrame) return;
     waitingForFrame = true;
 
     function revealVideo() {
@@ -45,6 +50,11 @@ export function keepPosterUntilPlayback(stage, status, markPlay) {
 
     if (typeof video.requestVideoFrameCallback === "function") video.requestVideoFrameCallback(revealVideo);
     else requestAnimationFrame(revealVideo);
+  }, { capture: true });
+
+  stage.addEventListener("pause", (event) => {
+    if (!(event.target instanceof HTMLVideoElement) || stage.dataset.videoState !== "playing") return;
+    status.textContent = event.target.ended ? "Video ended. Press Play to watch again." : "Video paused. Press Play to resume.";
   }, { capture: true });
 
   stage.addEventListener("error", (event) => {
