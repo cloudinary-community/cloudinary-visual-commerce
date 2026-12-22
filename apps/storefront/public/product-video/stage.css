@@ -1,0 +1,137 @@
+.product-video-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* The product sits on white, so a light stage avoids a dark frame around it. */
+  background: #fff;
+  border: 1px solid #e2e6ef;
+  aspect-ratio: 1280 / 720;
+  color-scheme: light;
+}
+
+.product-video-stage > video,
+.product-video-stage > .cld-video-player.video-js,
+.product-video-poster {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  object-fit: contain;
+}
+
+.product-video-stage > .cld-video-player.video-js {
+  background-color: transparent;
+  min-inline-size: 0;
+}
+
+/* Keep the wrapped video the size of the stage. Otherwise a phone sees too
+   little of it for the player's loadOnScroll threshold (25% visible). */
+.product-video-stage .cld-lazy-player > video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.product-video-poster {
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.product-video-stage:is([data-video-state="starting"], [data-video-state="playing"], [data-video-state="error"]) .product-video-poster {
+  z-index: 1;
+}
+
+.product-video-stage[data-video-state="playing"] .product-video-poster {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.product-video-message {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 50%;
+  inset-block-end: .75rem;
+  translate: -50%;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 1.5rem);
+  border-radius: 1rem;
+  padding: .45rem .8rem;
+  background: #0c163be6;
+  color: #fff;
+  text-align: center;
+  font: 600 .8125rem/1.35 system-ui, sans-serif;
+}
+
+.product-video-stage[data-player-trigger="viewport"] .cld-lazy-player { pointer-events: none; }
+.product-video-stage[data-player-trigger="viewport"] .cld-lazy-player .vjs-big-play-button { visibility: hidden; }
+
+.product-video-stage[data-player-state="waiting"] [data-video-waiting],
+.product-video-stage[data-player-state="loading"] [data-player-loading],
+.product-video-stage[data-player-state="error"] [data-video-error],
+.product-video-stage[data-video-state="starting"] [data-video-busy],
+.product-video-stage[data-video-state="error"] [data-video-error] {
+  display: block;
+}
+
+.product-video-stage .vjs-big-play-button {
+  background-color: #0c163be6;
+}
+
+.product-video-stage :focus-visible {
+  outline: 3px solid #2640c2;
+  outline-offset: -3px;
+}
+
+.product-video-stage[data-player-state="waiting"] .product-video-poster { opacity: .35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .product-video-stage[data-video-state="playing"] .product-video-poster { transition: none; }
+}
+
+.product-video-phases {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.product-video-phases th,
+.product-video-phases td {
+  padding: .5rem .4rem;
+  border-block-end: 1px solid #e2e6ef;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.product-video-phases thead { background: #e8edff; }
+.product-video-phases td span { display: block; min-block-size: 2.7em; font-variant-numeric: tabular-nums; }
+
+.product-video-requests {
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .8125rem;
+}
+
+.product-video-requests li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  background: #f6f8fc;
+  overflow-wrap: anywhere;
+}
+
+.product-video-requests span { color: #596176; font-variant-numeric: tabular-nums; }

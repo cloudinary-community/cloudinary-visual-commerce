@@ -15,6 +15,9 @@
     "test:benchmark": "node --test scripts/benchmark.test.mjs"
   },
   "dependencies": {
+    "@radix-ui/react-slot": "^1.5.3",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "next": "16.5.1",
     "next-cloudinary": "^7.1.1",
     "react": "19.3.1",

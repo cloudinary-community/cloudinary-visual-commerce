@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product video without Next.js | Cloudinary</title>
+    <link rel="stylesheet" href="../product-video/stage.css">
+    <link rel="stylesheet" href="./example.css">
+    <script type="module" src="../product-video/demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Cloudinary · Plain HTML and JavaScript</p>
+      <h1>Show the red sneaker when shoppers ask</h1>
+      <p>The page shows a poster image. The video loads when you press Play. No framework, bundler or package install.</p>
+      <nav aria-label="Video loading options">
+        <a href="./index.html" data-html-mode="click" aria-current="page">Play on click</a>
+        <a href="?delivery=scroll" data-html-mode="scroll">Load when visible</a>
+        <a href="./adaptive.html">Adaptive streaming</a>
+      </nav>
+      <p class="scroll-hint" data-scroll-hint hidden>The video is below this screen. Scroll down: the player loads when the poster comes into view, and the video still waits for Play.</p>
+      <section aria-label="Red sneaker video" data-product-video data-html-example="true" data-long-video="pending"
+        data-video-label="Red sneaker: side to heel. 4-second product video, no audio.">
+        <div class="product-video-stage" data-video-stage>
+          <img class="product-video-poster" width="1280" height="720" fetchpriority="high" alt=""
+            src="https://res.cloudinary.com/demo-article-projects/video/upload/so_0/c_limit,w_848/f_auto/q_auto/v1797888706/visual-commerce/image-to-video/sneaker-review-edit.jpg"
+            srcset="https://res.cloudinary.com/demo-article-projects/video/upload/so_0/c_limit,w_640/f_auto/q_auto/v1797888706/visual-commerce/image-to-video/sneaker-review-edit.jpg 640w,
+                    https://res.cloudinary.com/demo-article-projects/video/upload/so_0/c_limit,w_848/f_auto/q_auto/v1797888706/visual-commerce/image-to-video/sneaker-review-edit.jpg 848w,
+                    https://res.cloudinary.com/demo-article-projects/video/upload/so_0/c_limit,w_1280/f_auto/q_auto/v1797888706/visual-commerce/image-to-video/sneaker-review-edit.jpg 1280w"
+            sizes="(min-width: 864px) 800px, calc(100vw - 32px)">
+          <video id="product-video" width="1280" height="720" playsinline preload="none" aria-label="Red sneaker: side to heel. 4-second product video, no audio."></video>
+          <span data-player-loading class="product-video-message" aria-hidden="true">Loading player controls…</span>
+          <span data-video-waiting class="product-video-message" aria-hidden="true">Waiting for the approved longer video</span>
+          <span data-video-busy class="product-video-message" aria-hidden="true">Loading video…</span>
+          <span data-video-error class="product-video-message" aria-hidden="true">Player unavailable. Open the video below.</span>
+        </div>
+        <p role="status" data-video-status>Loading the player controls…</p>
+        <p hidden data-reduced-motion>Autoplay is off because your device prefers reduced motion. Press Play to watch.</p>
+        <p><a href="https://res.cloudinary.com/demo-article-projects/video/upload/f_auto:video,q_auto/v1797888706/visual-commerce/image-to-video/sneaker-review-edit.mp4">Open the video directly</a> if the player is unavailable. The video has no audio. English captions describe what you see.</p>
+        <details>
+          <summary>Read the video description</summary>
+          <p>The camera moves from the side of the red sneaker to the heel. The white side panel wraps around the heel, and the shoe stops facing away so you can read SPRINT across the heel. The video has no audio.</p>
+        </details>
+        <h2>What loads before Play?</h2>
+        <table class="product-video-phases" aria-label="Requests before and after Play">
+          <thead><tr><th scope="col">Request</th><th scope="col" data-before-play-label>Before Play</th><th scope="col">After Play</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Player entry</th><td><span data-video-metric="before-entry">Checking…</span></td><td><span data-video-metric="after-entry">Press Play</span></td></tr>
+            <tr><th scope="row">Player chunks</th><td><span data-video-metric="before-chunk">Checking…</span></td><td><span data-video-metric="after-chunk">Press Play</span></td></tr>
+            <tr><th scope="row">Player CSS</th><td><span data-video-metric="before-css">Checking…</span></td><td><span data-video-metric="after-css">Press Play</span></td></tr>
+            <tr><th scope="row">Poster image</th><td><span data-video-metric="before-poster">Checking…</span></td><td><span data-video-metric="after-poster">Press Play</span></td></tr>
+            <tr><th scope="row">Captions</th><td><span data-video-metric="before-captions">Checking…</span></td><td><span data-video-metric="after-captions">Press Play</span></td></tr>
+            <tr><th scope="row">Format check</th><td><span data-video-metric="before-format-check">Checking…</span></td><td><span data-video-metric="after-format-check">Press Play</span></td></tr>
+            <tr><th scope="row">Video data</th><td><span data-video-metric="before-media">Checking…</span></td><td><span data-video-metric="after-media">Press Play</span></td></tr>
+          </tbody>
+        </table>
+        <dl>
+          <div><dt>Rendered player width</dt><dd data-video-metric="slot">Waiting for layout</dd></div>
+          <div><dt>Requested delivery</dt><dd data-video-metric="selected">Waiting for Play</dd></div>
+          <div><dt>Decoded video</dt><dd data-video-metric="decoded">Waiting for Play</dd></div>
+        </dl>
+        <details id="network" data-video-network>
+          <summary>Open the request timeline</summary>
+          <p>Player, poster, caption and video requests in the order they started, timed from navigation.</p>
+          <ul data-video-requests class="product-video-requests"><li>Waiting for requests to finish.</li></ul>
+        </details>
+        <p>In your browser’s Network panel, turn on <strong>Disable cache</strong> and reload. Filter for <code>sneaker-review-edit</code> to see the poster and video, or <code>cloudinary-video-player</code> to see the player files.</p>
+        <p>The same setup as copy-paste pages: <a href="./click.html">click.html</a> and <a href="./scroll.html">scroll.html</a>.</p>
+      </section>
+    </main>
+    <script>
+      // In Load when visible, start the video below the first screen.
+      if (new URLSearchParams(location.search).get("delivery") === "scroll") {
+        document.querySelector("[data-scroll-hint]").hidden = false;
+        document.querySelector("[data-product-video]").style.marginBlockStart = "110vh";
+      }
+    </script>
+  </body>
+</html>

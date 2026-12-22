@@ -13,6 +13,24 @@
   --font-sans: Arial, Helvetica, sans-serif;
 }
 
+@theme inline {
+  --color-background: #fff;
+  --color-foreground: var(--color-ink);
+  --color-card: #fff;
+  --color-card-foreground: var(--color-ink);
+  --color-primary: var(--color-brand-hover);
+  --color-primary-foreground: #fff;
+  --color-secondary: #e8edff;
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-soft);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-accent: #e8edff;
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: #a81b36;
+  --color-border: var(--color-line);
+  --color-ring: var(--color-brand-hover);
+}
+
 html { color-scheme: light; scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--color-ink); }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -20,6 +38,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: #dce3ff; }
 
 @layer components {
+  [data-slot="alert"], [data-slot="card-footer"] { border-color: var(--color-line); }
   .button-primary { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover motion-reduce:transition-none; }
   .button-secondary { @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-soft motion-reduce:transition-none; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted; }

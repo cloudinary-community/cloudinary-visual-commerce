@@ -1,4 +1,27 @@
-# Product image delivery demo
+# Visual Commerce storefront demos
+
+See how image and video delivery choices change what shoppers download on a product page.
+
+## Product video on demand
+
+After starting the storefront, open [Product video](http://127.0.0.1:3000/product-video). Every test uses the same four-second turn of the red sneaker, the same poster image and Cloudinary Video Player 4.1.7, loaded directly from its CDN.
+
+| Route | What changes |
+| --- | --- |
+| [Play on click](http://127.0.0.1:3000/product-video) | `lazy: true`. The poster and the small `player.min.js` entry load first. The rest of the player and the video wait for Play. |
+| [Eager player](http://127.0.0.1:3000/product-video/original) | `lazy: false`. Same entry, poster and delivery, but the full player loads on arrival. The video still waits for Play. |
+| [Load when visible](http://127.0.0.1:3000/product-video/scroll) | `lazy: { loadOnScroll: true }`. The full player loads as the video scrolls into view. A `HEAD` format check can follow; the video `GET` waits for Play. |
+| [Adaptive streaming](http://127.0.0.1:3000/product-video/adaptive) | `sourceTypes: ["hls"]` with `breakpoints: false`, playing a 33-second detail tour of the same sneaker (`LONG_VIDEO` in [delivery.js](public/product-video/delivery.js)). The player requests an `sp_auto` manifest and 4-second segments after Play. |
+| [Autoplay video](http://127.0.0.1:3000/product-video/autoplay) | The eager player with muted autoplay. Reduced motion turns it off, and a blocked autoplay keeps the poster and Play. |
+| [Oversized poster](http://127.0.0.1:3000/product-video/large-poster) | The poster is always the 1,280 px source instead of a width chosen from `srcset`. |
+
+- [LazyProductVideo](components/lazy-product-video.tsx): a Next.js client component. It renders the poster with responsive candidates in a reserved 16:9 stage, then mounts the player in an effect and disposes of it on unmount.
+- [Player setup](public/product-video/delivery.js) and [mount](public/product-video/player.js): the pinned CDN URLs, poster, captions, loading and delivery options. Progressive delivery uses `breakpoints: true` and `maxDpr: 2`, with `sourceTypes` unset so the player requests `f_auto:video`.
+- [Plain HTML](public/product-video-html/index.html): the same player and request panel without Next.js, with click, scroll and adaptive paths. [click.html](public/product-video-html/click.html), [scroll.html](public/product-video-html/scroll.html) and [adaptive.html](public/product-video-html/adaptive.html) are the minimal copy-paste versions. Don’t set `aspectRatio` with HLS: it adds `ar_16:9` to the stream URL, which `sp_auto` rejects. Serve `apps/storefront/public` over HTTP to try them.
+
+For a cold-load comparison, open Chrome DevTools **Network**, turn on **Disable cache** and reload. Filter for `sneaker-review-edit` to see the poster, then press Play and read the response **Content-Type** of the `f_auto:video` request. Filter for `cloudinary-video-player` to compare player files. The page reports completed transfers only and doesn’t predict conversion.
+
+## Product image delivery
 
 Compare Cloudinary image delivery on a product page with a hero and a three-view grid. Both modes use the same product, image layout and loading priorities so you can see what resizing, format and quality change.
 
