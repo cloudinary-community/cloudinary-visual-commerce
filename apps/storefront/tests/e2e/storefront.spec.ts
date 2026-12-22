@@ -25,7 +25,7 @@ test("loads the real product and switches delivery with a full navigation", asyn
   const settings = page.getByRole("table", { name: "Delivery settings comparison" });
   await expect(settings.getByRole("columnheader", { name: "Optimized Viewing now", exact: true })).toBeVisible();
   await expect(page.getByText("Original source size", { exact: true })).toHaveCount(3);
-  await expect(page.getByText("Delivered bytes (optimized)", { exact: true })).toHaveCount(3);
+  await expect(page.getByText("Delivered bytes (Optimized)", { exact: true })).toHaveCount(3);
   await expect(page.getByText(/^Source:/)).toHaveCount(0);
   await expect(settings.getByText("Measured below ↓", { exact: true })).toHaveCount(2);
   await expect(page.locator("figcaption").getByText("Inspect this visit ↓", { exact: true })).toHaveCount(3);
@@ -49,7 +49,7 @@ test("loads the real product and switches delivery with a full navigation", asyn
   await expect(page).toHaveURL(/\/original/);
   await expect(page.getByTestId("delivery-mode")).toHaveText("original");
   await expect(settings.getByRole("columnheader", { name: "Original Viewing now", exact: true })).toBeVisible();
-  await expect(page.getByText("Delivered bytes (original)", { exact: true })).toHaveCount(3);
+  await expect(page.getByText("Delivered bytes (Original)", { exact: true })).toHaveCount(3);
   await expect(page.getByText("Original source size", { exact: true })).toHaveCount(3);
   await expect(settings.getByText("Measured below ↓", { exact: true })).toHaveCount(2);
   await expect(page.locator("figcaption").getByText("Inspect this visit ↓", { exact: true })).toHaveCount(3);
@@ -66,7 +66,7 @@ test("loads the real product and switches delivery with a full navigation", asyn
 test("shows passive visit measurements and loads the detail comparison only on request", async ({ page }) => {
   await page.goto("/optimized");
   const panel = page.getByTestId("live-measurements");
-  const heroBytes = panel.getByText("Hero encoded image body", { exact: true }).locator("..");
+  const heroBytes = panel.getByText("Main image encoded body", { exact: true }).locator("..");
   await expect.poll(() => heroBytes.textContent()).toMatch(/\d+\.\d+ KiB/);
   await expect(panel.getByRole("button", { name: "Export this visit" })).toBeEnabled();
   await expect(page.getByAltText("optimized center crop of the sneaker's laces and tongue")).toHaveCount(0);

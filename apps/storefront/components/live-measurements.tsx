@@ -42,7 +42,7 @@ export function LiveMeasurements({ mode }: { mode: DeliveryMode }) {
     const observer = supported ? new PerformanceObserver((list) => {
       if (finalized) return;
       const entry = list.getEntries().at(-1) as LcpEntry | undefined;
-      if (entry) lcp = { time: entry.startTime, url: entry.url || "", element: entry.element?.getAttribute("data-hero-image") === "true" ? "Product hero" : (entry.element?.tagName.toLowerCase() || "Unknown element") };
+      if (entry) lcp = { time: entry.startTime, url: entry.url || "", element: entry.element?.getAttribute("data-hero-image") === "true" ? "Main product image" : (entry.element?.tagName.toLowerCase() || "Unknown element") };
     }) : null;
     observer?.observe({ type: "largest-contentful-paint", buffered: true });
     function update() {
@@ -56,7 +56,7 @@ export function LiveMeasurements({ mode }: { mode: DeliveryMode }) {
       if (finalized) return;
       // Flush buffered records before a click/key stops LCP observation.
       const last = observer?.takeRecords().at(-1) as LcpEntry | undefined;
-      if (last) lcp = { time: last.startTime, url: last.url || "", element: last.element?.getAttribute("data-hero-image") === "true" ? "Product hero" : (last.element?.tagName.toLowerCase() || "Unknown element") };
+      if (last) lcp = { time: last.startTime, url: last.url || "", element: last.element?.getAttribute("data-hero-image") === "true" ? "Main product image" : (last.element?.tagName.toLowerCase() || "Unknown element") };
       finalized = event.type === "visibilitychange" ? "tab hidden" : (event.type === "pagehide" ? "page hidden" : "interaction");
       update();
     }
@@ -83,13 +83,13 @@ export function LiveMeasurements({ mode }: { mode: DeliveryMode }) {
   return (
     <div className="mt-6 rounded-xl border border-line bg-white p-5 sm:p-6" data-testid="live-measurements">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><h3 className="text-lg font-semibold">Your current visit · {mode}</h3><p className="mt-1 text-xs leading-6 text-ink-muted">Passive browser readings. No duplicate image downloads or automatic throttling.</p></div>
+        <div><h3 className="text-lg font-semibold">Your current visit · {mode === "original" ? "Original" : "Optimized"}</h3><p className="mt-1 text-xs leading-6 text-ink-muted">Passive browser readings. No duplicate image downloads or automatic throttling.</p></div>
         <button className="button-secondary" disabled={!visit} onClick={download}>Export this visit</button>
       </div>
       <dl className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Metric label="Largest contentful paint" value={formatTime(visit?.lcp?.time)} />
-        <Metric label="Hero encoded image body" value={formatBodySize(hero?.resource?.encodedBytes)} />
-        <Metric label="Hero request begins" value={formatTime(hero?.resource?.requestStart || null)} />
+        <Metric label="Main image encoded body" value={formatBodySize(hero?.resource?.encodedBytes)} />
+        <Metric label="Main image request begins" value={formatTime(hero?.resource?.requestStart || null)} />
         <Metric label="Page load event" value={formatTime(visit?.load)} />
       </dl>
       <p className="mt-4 text-xs leading-6 text-ink-muted">{visit ? `${visit.viewport.width} × ${visit.viewport.height} CSS pixels · DPR ${visit.viewport.dpr} · LCP candidate: ${visit.lcp?.element || (visit.lcpSupported ? "waiting" : "API unavailable")} · ${visit.finalized ? `LCP stopped: ${visit.finalized}` : "LCP provisional until interaction / page hide"}` : "Waiting for browser measurements…"}</p>
@@ -100,7 +100,7 @@ export function LiveMeasurements({ mode }: { mode: DeliveryMode }) {
             <caption className="sr-only">Files selected in this visit</caption>
             <thead><tr>{["Image", "CSS / candidate width", "Encoded body", "Transfer incl. overhead", "Response format"].map((label) => <th key={label} scope="col" className="border-b border-line p-2">{label}</th>)}</tr></thead>
             <tbody>{visit?.images.map((image, index) => <tr key={`${image.id}-${index}`}>
-              <th scope="row" className="border-b border-line p-2 font-medium">{image.hero ? "Hero" : image.id}{!image.loaded ? " (not loaded)" : ""}</th>
+              <th scope="row" className="border-b border-line p-2 font-medium">{image.hero ? "Main image" : image.id}{!image.loaded ? " (not loaded)" : ""}</th>
               <td className="border-b border-line p-2">{image.renderedWidth} / {image.candidateWidth ? `${image.candidateWidth} requested` : "original 1000"} px</td>
               <td className="border-b border-line p-2">{formatBodySize(image.resource?.encodedBytes)}</td>
               <td className="border-b border-line p-2">{image.resource?.transferBytes ? formatBodySize(image.resource.transferBytes) : "Cached or not exposed"}</td>
@@ -110,7 +110,7 @@ export function LiveMeasurements({ mode }: { mode: DeliveryMode }) {
         </div>
         <p className="mt-3 text-xs leading-6 text-ink-muted">Candidate width is the requested URL width, not a guarantee of intrinsic pixels: c_limit never enlarges these 1000 px sources. Body sizes describe each selected response, not total network traffic. A reused file may appear twice; do not sum these rows. Zero or hidden values are never counted as savings.</p>
         {breakdown ? <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"><Metric label="Time to first HTML byte" value={formatTime(breakdown.ttfb)} /><Metric label="LCP resource load delay" value={formatTime(breakdown.loadDelay)} /><Metric label="LCP resource load duration" value={formatTime(breakdown.loadDuration)} /><Metric label="LCP element render delay" value={formatTime(breakdown.renderDelay)} /></dl> : <p className="mt-4 text-xs leading-6 text-ink-muted">Image LCP breakdown unavailable when the candidate is text, no image timing matches, or cross-origin timing is hidden. The hero is not assumed to be LCP.</p>}
-        <ul className="mt-4 space-y-2 text-xs leading-6">{visit?.images.map((image, index) => <li key={`${image.id}-url-${index}`}><span className="font-semibold">{image.hero ? "Hero" : image.id}: </span><a className="break-all text-brand underline" href={image.currentSrc || undefined}>{image.currentSrc || "Not selected yet"}</a></li>)}</ul>
+        <ul className="mt-4 space-y-2 text-xs leading-6">{visit?.images.map((image, index) => <li key={`${image.id}-url-${index}`}><span className="font-semibold">{image.hero ? "Main image" : image.id}: </span><a className="break-all text-brand underline" href={image.currentSrc || undefined}>{image.currentSrc || "Not selected yet"}</a></li>)}</ul>
       </details>
       <p className="mt-4 text-xs leading-6 text-ink-muted">One visit is not a benchmark. Network, cache, viewport, browser and machine affect these values. Compare repeated controlled runs below; this is not field Core Web Vitals or a conversion measurement.</p>
     </div>

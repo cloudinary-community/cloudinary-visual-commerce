@@ -2,7 +2,7 @@ import { getModeHref, type DeliveryMode } from "@/lib/delivery";
 
 export function ModeSwitch({ mode }: { mode: DeliveryMode }) {
   return (
-    <nav aria-label="Image delivery mode" className="inline-flex max-w-full rounded-full border border-line bg-white p-1">
+    <nav aria-label="Image delivery: Original or Optimized" className="inline-flex max-w-full rounded-full border border-line bg-white p-1">
       {(["original", "optimized"] as const).map((value) => (
         <a
           key={value}
