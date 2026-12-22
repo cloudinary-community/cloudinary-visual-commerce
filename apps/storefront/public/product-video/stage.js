@@ -4,8 +4,9 @@
  * @param {HTMLElement} stage
  * @param {Element} status
  * @param {() => void} markPlay
+ * @param {AbortSignal} [signal]
  */
-export function keepPosterUntilPlayback(stage, status, markPlay) {
+export function keepPosterUntilPlayback(stage, status, markPlay, signal) {
   let moveFocus = false;
   let waitingForFrame = false;
 
@@ -22,12 +23,12 @@ export function keepPosterUntilPlayback(stage, status, markPlay) {
     if (stage.dataset.videoState === "playing") return;
     moveFocus = event.detail === 0 && document.activeElement === control;
     showStartingState();
-  }, { capture: true });
+  }, { capture: true, signal });
 
   stage.addEventListener("play", () => {
     markPlay();
     showStartingState();
-  }, { capture: true });
+  }, { capture: true, signal });
 
   stage.addEventListener("playing", (event) => {
     const video = event.target;
@@ -50,17 +51,17 @@ export function keepPosterUntilPlayback(stage, status, markPlay) {
 
     if (typeof video.requestVideoFrameCallback === "function") video.requestVideoFrameCallback(revealVideo);
     else requestAnimationFrame(revealVideo);
-  }, { capture: true });
+  }, { capture: true, signal });
 
   stage.addEventListener("pause", (event) => {
     if (!(event.target instanceof HTMLVideoElement) || stage.dataset.videoState !== "playing") return;
     status.textContent = event.target.ended ? "Video ended. Press Play to watch again." : "Video paused. Press Play to resume.";
-  }, { capture: true });
+  }, { capture: true, signal });
 
   stage.addEventListener("error", (event) => {
     if (!(event.target instanceof HTMLVideoElement) || !event.target.error) return;
     waitingForFrame = false;
     stage.dataset.videoState = "error";
     status.textContent = "The video could not play. Try the direct MP4 below.";
-  }, { capture: true });
+  }, { capture: true, signal });
 }

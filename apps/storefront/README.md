@@ -4,14 +4,22 @@ See how image and video delivery choices change what shoppers download on a prod
 
 ## Product video on demand
 
-After starting the storefront, open [Product video](http://127.0.0.1:3000/product-video) and compare **Play on click** with **Eager player**. Both use the same electric-car clip and poster. In **Load when visible**, scrolling loads the player without playing the clip. **Adaptive streaming** uses HLS (HTTP Live Streaming) to choose from multiple renditions rather than selecting a single MP4 by width.
+After starting the storefront, open [Product video](http://127.0.0.1:3000/product-video). Every test uses the same four-second turn of the red sneaker, the same poster image and Cloudinary Video Player 4.1.7, loaded directly from its CDN.
 
-- [Product video page](app/product-video): the comparison modes and customer-facing layout.
-- [LazyProductVideo](components/lazy-product-video.tsx): a fixed-size stage, captions and the before-and-after request panel.
-- [Cloudinary player setup](public/product-video/delivery.js): the pinned Video Player 4.1.7 CDN URLs, poster, lazy loading, and delivery options. The lightweight CDN entry loads the adaptive streaming module on demand. [Cloudinary Video Player documentation](https://cloudinary.com/documentation/video_player_how_to_embed) explains the setup.
-- [Plain HTML example](public/product-video-html/index.html): uses the same player and measurements without Next.js. Serve `apps/storefront/public` from an HTTP server, then open `/product-video-html/index.html`.
+| Route | What changes |
+| --- | --- |
+| [Play on click](http://127.0.0.1:3000/product-video) | `lazy: true`. The poster and the small `player.min.js` entry load first. The rest of the player and the video wait for Play. |
+| [Eager player](http://127.0.0.1:3000/product-video/original) | `lazy: false`. Same entry, poster and delivery, but the full player loads on arrival. The video still waits for Play. |
+| [Load when visible](http://127.0.0.1:3000/product-video/scroll) | `lazy: { loadOnScroll: true }`. The full player loads as the video scrolls into view. A `HEAD` format check can follow; the video `GET` waits for Play. |
+| [Adaptive streaming](http://127.0.0.1:3000/product-video/adaptive) | `sourceTypes: ["hls"]` with `breakpoints: false`. Waits for an approved longer video: set `LONG_VIDEO` in [delivery.js](public/product-video/delivery.js). |
+| [Autoplay video](http://127.0.0.1:3000/product-video/autoplay) | The eager player with muted autoplay. Reduced motion turns it off, and a blocked autoplay keeps the poster and Play. |
+| [Oversized poster](http://127.0.0.1:3000/product-video/large-poster) | The poster is always the 1,280 px source instead of a width chosen from `srcset`. |
 
-For a cold-load comparison, open Chrome DevTools **Network**, enable **Disable cache**, and reload. Filter for `electric_car_video`, note the poster request, then press Play. Filter for `cloudinary-video-player` to compare the script downloads. The page reports completed transfers, not every request in progress, and does not use these readings to predict conversion or page speed.
+- [LazyProductVideo](components/lazy-product-video.tsx): a Next.js client component. It renders the poster with responsive candidates in a reserved 16:9 stage, then mounts the player in an effect and disposes of it on unmount.
+- [Player setup](public/product-video/delivery.js) and [mount](public/product-video/player.js): the pinned CDN URLs, poster, captions, loading and delivery options. Progressive delivery uses `breakpoints: true` and `maxDpr: 2`, with `sourceTypes` unset so the player requests `f_auto:video`.
+- [Plain HTML](public/product-video-html/index.html): the same player and request panel without Next.js, with click, scroll and adaptive paths. [click.html](public/product-video-html/click.html) and [scroll.html](public/product-video-html/scroll.html) are the minimal copy-paste versions. Serve `apps/storefront/public` over HTTP to try them.
+
+For a cold-load comparison, open Chrome DevTools **Network**, turn on **Disable cache** and reload. Filter for `sneaker-review-edit` to see the poster, then press Play and read the response **Content-Type** of the `f_auto:video` request. Filter for `cloudinary-video-player` to compare player files. The page reports completed transfers only and doesn’t predict conversion.
 
 ## Product image delivery
 

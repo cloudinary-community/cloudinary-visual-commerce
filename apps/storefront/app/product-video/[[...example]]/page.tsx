@@ -9,12 +9,12 @@ import { isVideoMode, VIDEO_MODES, type VideoMode } from "@/public/product-video
 import "@/public/product-video/stage.css";
 
 const modes = {
-  click: { label: "Play on click", description: "The full player and video wait for Play. Cloudinary picks an MP4 width for the space it has to fill." },
-  scroll: { label: "Load when visible", description: "Scroll to load the full player. The video itself still waits for Play." },
-  adaptive: { label: "Adaptive streaming", description: "Start on click and stream via HLS. The player can switch quality as playback conditions change." },
-  original: { label: "Eager player", description: "The full player loads on arrival. The same clip plays as an original-width MP4 when you press Play." },
-  autoplay: { label: "Above-the-fold autoplay", description: "The full player attempts muted autoplay on arrival. Compare with Eager player to see what autoplay adds." },
-  "large-poster": { label: "Oversized poster", description: "An original-width poster fills the same space. Compare its transfer size with Play on click." },
+  click: { label: "Play on click", description: "The poster image and a small player entry load first. The rest of the player and the video wait for Play. Cloudinary then picks the format for this browser and a width for the player." },
+  scroll: { label: "Load when visible", description: "The full player loads as the video scrolls into view. The video itself still waits for Play." },
+  adaptive: { label: "Adaptive streaming", description: "For a longer demonstration, HLS lets the player switch renditions as the connection changes. This example waits for an approved longer video of the sneaker." },
+  original: { label: "Eager player", description: "The same video, poster and delivery as Play on click, but the full player loads on arrival. The video still waits for Play." },
+  autoplay: { label: "Autoplay video", description: "The eager player starts the video muted on arrival. Compare it with Eager player: only autoplay changes." },
+  "large-poster": { label: "Oversized poster", description: "The poster is always the 1,280 px source, whatever space it fills. Compare its size with Play on click: only the poster width changes." },
 } satisfies Record<VideoMode, { label: string; description: string }>;
 
 const primaryModes = ["click", "original", "scroll", "adaptive"] as const;
@@ -25,8 +25,8 @@ function modePath(mode: VideoMode) {
 }
 
 export const metadata: Metadata = {
-  title: "Lazy-load and stream product video with Cloudinary",
-  description: "Compare poster-first playback, an eager player, and adaptive streaming in the same product storefront.",
+  title: "Lazy-load and stream product videos with Cloudinary",
+  description: "Show a poster image first, load Cloudinary Video Player on click or when visible, and compare what each choice downloads before Play.",
 };
 
 export const dynamicParams = false;
@@ -56,7 +56,7 @@ export default async function ProductVideoPage({ params }: { params: Promise<{ e
             <div className={hasBelowFoldVideo ? "min-h-[calc(100svh-5.5rem)]" : undefined}>
               <Badge variant="secondary">Product video demo</Badge>
               <h1 className="mt-4 max-w-3xl text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl">Show product video when shoppers want it</h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">Show a still frame first. Load the video when shoppers want to see the product in motion.</p>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">Show the poster image first. Load the video when shoppers want to see the red sneaker turn.</p>
               <nav aria-label="Compare video delivery" className="my-6 flex flex-wrap gap-2">
                 {primaryModes.map((option) => (
                   <a key={option} href={modePath(option)} aria-current={option === mode ? "page" : undefined} className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:bg-accent aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">
@@ -103,7 +103,7 @@ function ScrollPlaybackGuide() {
         <ol className="grid gap-4 sm:grid-cols-2">
           <li className="flex items-start gap-2.5">
             <Badge variant="secondary">1</Badge>
-            <div><p className="font-semibold">Scroll to the poster</p><p className="mt-1 leading-6 text-muted-foreground">The controls load when the poster enters view. The clip stays paused.</p></div>
+            <div><p className="font-semibold">Scroll to the poster</p><p className="mt-1 leading-6 text-muted-foreground">The controls load when the poster comes into view. The video stays paused.</p></div>
           </li>
           <li className="flex items-start gap-2.5">
             <Badge variant="secondary">2</Badge>

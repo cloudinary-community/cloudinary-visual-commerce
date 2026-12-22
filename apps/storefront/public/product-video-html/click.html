@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red sneaker video: Play on click</title>
+  <link rel="stylesheet" crossorigin="anonymous"
+    href="https://cdn.jsdelivr.net/npm/cloudinary-video-player@4.1.7/dist/player.min.css">
+  <style>
+    main { max-width: 800px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Red sneaker</h1>
+    <video id="sneaker" width="1280" height="720" playsinline preload="none" controls
+      aria-label="Red sneaker: side to heel. 4-second product video, no audio."
+      poster="https://res.cloudinary.com/demo-article-projects/video/upload/so_0/c_limit,w_848/f_auto/q_auto/v1797888706/visual-commerce/image-to-video/sneaker-review-edit.jpg"></video>
+    <p><a href="https://res.cloudinary.com/demo-article-projects/video/upload/f_auto:video,q_auto/v1797888706/visual-commerce/image-to-video/sneaker-review-edit.mp4">Open the video directly</a> if the player doesn’t load.</p>
+  </main>
+  <script crossorigin="anonymous"
+    src="https://cdn.jsdelivr.net/npm/cloudinary-video-player@4.1.7/dist/player.min.js"></script>
+  <script>
+    cloudinary.player("sneaker", {
+      cloudName: "demo-article-projects",
+      publicId: "visual-commerce/image-to-video/sneaker-review-edit",
+      poster: document.getElementById("sneaker").poster,
+      fluid: true,
+      aspectRatio: "16:9",
+      controls: true,
+      playsinline: true,
+      preload: "none",
+      autoplay: false,
+      lazy: true,              // load the full player when the shopper presses Play
+      breakpoints: true,       // request a width that matches the player
+      maxDpr: 2,
+      seekThumbnails: false,
+      fontFace: "inherit",     // use the page's font, not a downloaded web font
+      textTracks: {
+        captions: {
+          label: "English", language: "en", default: true,
+          url: new URL("sneaker-turn.vtt", location.href).href
+        }
+      }
+    });
+  </script>
+</body>
+</html>

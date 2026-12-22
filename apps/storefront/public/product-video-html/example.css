@@ -22,3 +22,4 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14r
 dl > div { padding: .8rem 1rem; border: 1px solid #e2e6ef; border-radius: .65rem; background: #fff; }
 dt { font-weight: 650; }
 dd { margin: .2rem 0 0; color: #596176; overflow-wrap: anywhere; }
+.scroll-hint { padding: .8rem 1rem; border-radius: .65rem; background: #e8edff; font-weight: 600; }

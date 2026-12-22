@@ -2,9 +2,11 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #0c163b;
-  aspect-ratio: 2046 / 1080;
-  color-scheme: dark;
+  /* The product sits on white, so a light stage avoids a dark frame around it. */
+  background: #fff;
+  border: 1px solid #e2e6ef;
+  aspect-ratio: 1280 / 720;
+  color-scheme: light;
 }
 
 .product-video-stage > video,
@@ -21,6 +23,16 @@
 .product-video-stage > .cld-video-player.video-js {
   background-color: transparent;
   min-inline-size: 0;
+}
+
+/* Keep the wrapped video the size of the stage. Otherwise a phone sees too
+   little of it for the player's loadOnScroll threshold (25% visible). */
+.product-video-stage .cld-lazy-player > video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
 }
 
 .product-video-poster {
@@ -58,6 +70,7 @@
 .product-video-stage[data-player-trigger="viewport"] .cld-lazy-player { pointer-events: none; }
 .product-video-stage[data-player-trigger="viewport"] .cld-lazy-player .vjs-big-play-button { visibility: hidden; }
 
+.product-video-stage[data-player-state="waiting"] [data-video-waiting],
 .product-video-stage[data-player-state="loading"] [data-player-loading],
 .product-video-stage[data-player-state="error"] [data-video-error],
 .product-video-stage[data-video-state="starting"] [data-video-busy],
@@ -70,9 +83,11 @@
 }
 
 .product-video-stage :focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid #2640c2;
   outline-offset: -3px;
 }
+
+.product-video-stage[data-player-state="waiting"] .product-video-poster { opacity: .35; }
 
 @media (prefers-reduced-motion: reduce) {
   .product-video-stage[data-video-state="playing"] .product-video-poster { transition: none; }
