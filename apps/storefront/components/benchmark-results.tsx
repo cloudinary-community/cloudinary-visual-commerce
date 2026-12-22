@@ -33,7 +33,7 @@ export function BenchmarkResults() {
         </div>
         <details className="mt-4 text-xs leading-6"><summary className="cursor-pointer font-semibold text-brand">Load, request timing and format details</summary>
           <ul className="mt-3 space-y-2">{groups.filter((group) => group.profile === profile).map((group) => <li key={`${group.mode}-${group.cache}`}>
-            <span className="font-semibold capitalize">{group.mode} / {group.cache}: </span>load event {formatTime(group.medians.loadMs)}; hero request {formatTime(group.medians.heroRequestStartMs)}; total network transfer {group.medians.imageNetworkTransferBytes == null ? "unavailable (canceled or hidden requests)" : formatBytes(group.medians.imageNetworkTransferBytes)} (n={group.metricSamples.imageNetworkTransferBytes}); CLS {group.medians.cls == null ? "unavailable" : group.medians.cls.toFixed(3)}.
+            <span className="font-semibold capitalize">{group.mode} / {group.cache}: </span>load event {formatTime(group.medians.loadMs)}; main image request {formatTime(group.medians.heroRequestStartMs)}; total network transfer {group.medians.imageNetworkTransferBytes == null ? "unavailable (canceled or hidden requests)" : formatBytes(group.medians.imageNetworkTransferBytes)} (n={group.metricSamples.imageNetworkTransferBytes}); CLS {group.medians.cls == null ? "unavailable" : group.medians.cls.toFixed(3)}.
           </li>)}</ul>
           <p className="mt-3">Observed response Content-Types: {(summary.formats as string[]).join(", ") || "not exposed"}. This is browser-specific, not a fixed format guarantee.</p>
         </details>

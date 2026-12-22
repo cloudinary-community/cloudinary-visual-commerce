@@ -23,7 +23,7 @@
           <h1>Optimize your product images for speed</h1>
           <p>The same product and layout, using HTML and CSS only. No framework, image proxy or JavaScript required.</p>
         </div>
-        <nav class="mode-switch" aria-label="Image delivery mode">
+        <nav class="mode-switch" aria-label="Image delivery: Original or Optimized">
           <a href="./original.html">Original</a>
           <a href="./index.html" aria-current="page">Optimized</a>
         </nav>
@@ -31,7 +31,7 @@
 
       <section class="product" aria-labelledby="product-title">
         <div class="image-frame">
-          <!-- Hero is discoverable in HTML: do not lazy-load it. Width descriptors match delivered pixels. -->
+          <!-- The main image is discoverable in HTML: do not lazy-load it. Width descriptors match delivered pixels. -->
           <img data-hero-image="true" data-product-image="three-quarter"
             src="https://res.cloudinary.com/demo/image/upload/c_limit,w_640/f_auto/q_auto/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter"
             srcset="https://res.cloudinary.com/demo/image/upload/c_limit,w_320/f_auto/q_auto/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 320w,
@@ -102,7 +102,7 @@
 
       <section class="method" aria-labelledby="method-title">
         <h2 id="method-title">Use this without Next.js.</h2>
-        <p>View the page source to copy the complete, runnable markup. The hero has <code>loading="eager"</code> and <code>fetchpriority="high"</code>; supporting views are lazy-loaded. All images reserve square space. Candidates stop at the verified 1000-pixel source width, because <code>c_limit</code> does not upscale.</p>
+        <p>View the page source to copy the complete, runnable markup. The main image has <code>loading="eager"</code> and <code>fetchpriority="high"</code>; supporting views are lazy-loaded. All images reserve square space. Candidates stop at the verified 1000-pixel source width, because <code>c_limit</code> does not upscale.</p>
         <p>Switching mode loads a new document. This page makes no performance-savings claim: the Next.js benchmark results cannot be reused as measurements of this HTML page. Check the actual response Content-Type, selected URL and bytes in DevTools.</p>
         <div class="method-links">
           <a href="https://cloudinary.com/documentation/responsive_html">Cloudinary responsive HTML guide ↗</a>

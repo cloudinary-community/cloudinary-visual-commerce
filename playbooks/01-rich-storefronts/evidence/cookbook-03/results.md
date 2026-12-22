@@ -44,6 +44,30 @@ Chromium 159.0.8154.6 received JPEG for the baseline and JPEG XL for the optimiz
 
 The [complete raw attempts](../../../../apps/storefront/public/benchmarks/cookbook-03-6b19cd25897b259a0f16afed.json), [summary](../../../../apps/storefront/data/benchmark-summary.json) and [method](benchmark-method.md) preserve browser/viewport/DPR, CPU/network conditions, per-image sources, actual MIME, cache flags, LCP breakdowns and per-metric sample counts. An automated check recomputes the summary from the raw attempts.
 
+## December 22, 2026 rerun on a local production build
+
+The same benchmark script ran against a local production build (`next start` on port 3100) in headless Chromium 159.0.8154.6. The image delivery code, sizes and Next.js image configuration are identical to revision `2cd2880`. The build also included the label-only wording changes that ship with this update. All 40 attempts were valid, and the main image was the LCP candidate in all of them.
+
+| Profile / browser cache | Median LCP, original → optimized | Selected encoded bodies, original → optimized | Observed network bytes, original → optimized |
+| --- | --- | --- | --- |
+| Throttled phone / cold | 2380 → 920 ms | 248578 → 97739 B | 249825 → 98991 B |
+| Throttled phone / warm | 216 → 244 ms | 248578 → 97739 B | 0 → 0 B |
+| Fast desktop / cold | 184 → 164 ms | 510622 → 110187 B | 512571 → 112642 B |
+| Fast desktop / warm | 44 → 40 ms | 510622 → 100312 B | 0 → 0 B |
+
+Cold-phone LCP was 61.3% lower, and the selected image bodies were 60.7% smaller on the phone and 78.4% smaller on a cold desktop visit. Cold and warm desktop LCP also improved slightly. A local server answers in a few milliseconds, so the image download is a larger share of LCP than on the deployed demo. Don’t compare these numbers directly with the December 10 run.
+
+| Cold-phone measure (five per mode) | Original | Optimized |
+| --- | ---: | ---: |
+| Time to first HTML byte | 151 ms | 151 ms |
+| LCP resource load delay | 148 ms | 110 ms |
+| LCP resource load duration | 2,073 ms | 637 ms |
+| LCP element render delay | 12 ms | 15 ms |
+| Main image request start | 299 ms | 261 ms |
+| Whole-page load event | 2,519 ms | 1,791 ms |
+
+As on December 10, the gain came from a shorter download, not an earlier request. The [raw attempts](benchmark-2026-12-22-local-production.json) keep every visit's conditions, selected URLs, LCP breakdown and per-metric sample counts.
+
 ## Separate older-engine format check
 
 A genuinely older installed Chromium 148.0.7778.96 (Playwright engine revision 1223) opened the same optimized deployment at 1440 × 900, DPR 1. All four image elements decoded. Response bodies were inspected from those existing requests, with no user-agent substitution:

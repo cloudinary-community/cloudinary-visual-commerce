@@ -43,7 +43,7 @@ export function Storefront({ mode }: { mode: DeliveryMode }) {
         <section id="image-views" aria-labelledby="views-title" className="mt-14 scroll-mt-6">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div><p className="eyebrow mb-2">One product, three views</p><h2 id="views-title" className="text-2xl font-semibold tracking-tight">Look at the detail.</h2></div>
-            <p className="text-sm text-ink-muted">Same source assets in both modes</p>
+            <p className="text-sm text-ink-muted">Same source images in Original and Optimized</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-3">
             {GRID_ASSETS.map((asset) => (
@@ -57,7 +57,7 @@ export function Storefront({ mode }: { mode: DeliveryMode }) {
                       <dd className="font-medium tabular-nums">{formatBytes(asset.originalBytes)}</dd>
                     </div>
                     <div className="flex flex-wrap justify-between gap-x-3">
-                      <dt className="text-ink-muted">Delivered bytes ({mode})</dt>
+                      <dt className="text-ink-muted">Delivered bytes ({mode === "original" ? "Original" : "Optimized"})</dt>
                       <dd><a className="text-brand underline" href="#benchmarks">Inspect this visit ↓</a></dd>
                     </div>
                   </dl>
@@ -65,7 +65,7 @@ export function Storefront({ mode }: { mode: DeliveryMode }) {
               </figure>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-6 text-ink-muted">Original source sizes are the same in both modes. They are not the bytes downloaded by your browser.</p>
+          <p className="mt-4 text-xs leading-6 text-ink-muted">Original source sizes are the same in Original and Optimized. They are not the bytes downloaded by your browser.</p>
         </section>
 
         <section id="benchmarks" aria-labelledby="benchmark-title" className="mt-14 rounded-2xl border border-line bg-soft p-6 sm:p-8">
@@ -85,8 +85,8 @@ export function Storefront({ mode }: { mode: DeliveryMode }) {
         </nav>
 
         <section aria-labelledby="method-title" className="mt-10 max-w-3xl">
-          <h2 id="method-title" className="text-lg font-semibold">What changes between modes?</h2>
-          <p className="mt-3 text-sm leading-7 text-ink-muted">Original mode uses the same Cloudinary image URLs at every viewport width, without SDK resizing or automatic format and quality parameters. Your Cloudinary delivery defaults still apply. Optimized mode adds automatic format and quality and lets the browser choose a width for this layout. Each switch starts a new page load.</p>
+          <h2 id="method-title" className="text-lg font-semibold">What changes between Original and Optimized?</h2>
+          <p className="mt-3 text-sm leading-7 text-ink-muted">Original uses the same Cloudinary image URLs at every viewport width, without SDK resizing or automatic format and quality parameters. Your Cloudinary delivery defaults still apply. Optimized adds automatic format and quality and lets the browser choose a width for this layout. Each switch starts a new page load.</p>
           <a href="https://cloudinary.com/documentation/nextjs_image_optimization_tutorial" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:text-brand-hover">Cloudinary’s image optimization guide ↗</a>
         </section>
       </main>

@@ -19,7 +19,7 @@ export const scenarios = [
   },
   {
     id: "lazy-hero",
-    title: "Lazy-loaded hero",
+    title: "Lazy-loaded main image",
     problem: "The image visible first is marked lazy and receives no explicit high fetch priority.",
     fix: "Keep the likely LCP image eager and give it high fetch priority. Keep supporting images lazy.",
     brokenCode: 'loading="lazy" fetchPriority="auto"',
