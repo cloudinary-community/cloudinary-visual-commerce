@@ -1,5 +1,6 @@
 import {
   CAPTIONS_PATH,
+  LONG_CAPTIONS_PATH,
   PLAYER_CSS,
   PLAYER_SCRIPT,
   VIDEO,
@@ -44,7 +45,7 @@ export async function mount(root, { signal } = {}) {
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isReviewClip = root.dataset.reviewClip === "true";
-  const captionsPath = isReviewClip ? "/product-video/generated-sneaker.vtt" : CAPTIONS_PATH;
+  const captionsPath = isReviewClip ? "/product-video/generated-sneaker.vtt" : mode === "adaptive" ? LONG_CAPTIONS_PATH : CAPTIONS_PATH;
   const options = playerOptions(mode, new URL(captionsPath, location.origin).href, reducedMotion);
   const poster = stage.querySelector("img");
   if (isReviewClip) {

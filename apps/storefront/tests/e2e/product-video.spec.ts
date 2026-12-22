@@ -7,6 +7,9 @@ const isMedia = (request: Request) => kind(request.url()) === "media" && request
 const isFormatCheck = (request: Request) => kind(request.url()) === "media" && request.method() === "HEAD";
 const isAutoVideo = (url: URL) => kind(url.href) === "media" && isAutomaticVideo(url.href);
 const isWebFont = (request: Request) => /fonts\.(googleapis|gstatic)\.com$/.test(new URL(request.url()).hostname);
+const isStreamingModule = (request: Request) => request.url().endsWith("/adaptive-streaming.min.js");
+const isMasterPlaylist = (request: Request) => /\/sp_auto\/(?:[^/]+\/)*v\d+\/.*sneaker-detail-tour\.m3u8/.test(request.url()) && !/\/pg_\d+\//.test(request.url());
+const isRenditionSegment = (request: Request) => /\/sp_auto\/pg_\d+\/.*sneaker-detail-tour\.(?:mp4dv|m4s|ts)/.test(request.url());
 const chunks = (requests: Request[]) => requests.filter((request) => kind(request.url()) === "chunk").map((request) => new URL(request.url()).pathname.split("/").at(-1));
 
 /** Every request the page makes, read from the browser's own network events. */
@@ -157,20 +160,31 @@ test("Load when visible loads the player in view, checks the format with HEAD an
   }
 });
 
-test("adaptive streaming waits for an approved longer video and keeps HLS free of progressive breakpoints", async ({ page }) => {
+test("adaptive streaming plays the longer tour with HLS and keeps it free of progressive breakpoints", async ({ page }) => {
   const options = playerOptions("adaptive", "https://example.com/captions.vtt", false);
   expect(options.sourceTypes).toEqual(["hls"]);
   expect(options.breakpoints).toBe(false);
+  expect(options.publicId).toBe(LONG_VIDEO?.publicId);
   expect(playerOptions("click", "https://example.com/captions.vtt", false).sourceTypes).toBeUndefined();
-  test.skip(Boolean(LONG_VIDEO), "A longer video is configured; the streaming checks run in QA.");
 
   await openVideoMode(page, "Adaptive streaming", "adaptive");
   const requests = trackRequests(page);
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Longer product demonstration" })).toBeVisible();
-  await expect(page.locator("[data-video-status]")).toHaveText("Adaptive streaming waits for an approved longer video of this product.");
+  const stage = page.locator(stageSelector);
+  await expect(page.getByRole("heading", { name: LONG_VIDEO?.title ?? "", exact: true })).toBeVisible();
+  const play = stage.getByRole("button", { name: "Play Video", exact: true });
+  await expect(play).toBeVisible();
   await page.waitForTimeout(800);
-  expect(requests.filter((request) => ["entry", "chunk", "media"].includes(kind(request.url()) ?? ""))).toEqual([]);
+  expect(requests.filter(isMedia)).toEqual([]);
+  expect(requests.some(isStreamingModule)).toBe(false);
+
+  const manifest = page.waitForRequest(isMasterPlaylist);
+  await play.click();
+  expect(new URL((await manifest).url()).pathname).not.toMatch(/[/,](?:w_|c_limit|ar_)/);
+  await expect(stage).toHaveAttribute("data-video-state", "playing", { timeout: 20_000 });
+  expect(requests.some(isStreamingModule)).toBe(true);
+  await expect.poll(() => requests.filter(isRenditionSegment).length, { timeout: 15_000 }).toBeGreaterThan(1);
+  await expect(stage.locator(".vjs-text-track-display")).toContainText(/sneaker/i, { timeout: 10_000 });
 });
 
 test("the oversized poster changes only the poster width", async ({ page }) => {
@@ -213,8 +227,21 @@ test("serves click, scroll and adaptive paths without the Next.js runtime", asyn
   await stage.scrollIntoViewIfNeeded();
   await expect(page.locator("[data-player-ready]")).toBeAttached({ timeout: 15_000 });
 
-  await page.getByRole("link", { name: "Adaptive streaming" }).click();
-  await expect(page.locator("[data-video-status]")).toHaveText("Adaptive streaming waits for an approved longer video of this product.");
+  await expect(page.getByRole("link", { name: "Adaptive streaming" })).toHaveAttribute("href", "./adaptive.html");
+});
+
+test("the copy-paste adaptive.html streams HLS with no width or aspect-ratio transformation", async ({ page }) => {
+  const requests = trackRequests(page);
+  await page.goto("/product-video-html/adaptive.html");
+  const play = page.getByRole("button", { name: "Play Video", exact: true });
+  await expect(play).toBeVisible();
+  expect(requests.filter(isMedia)).toEqual([]);
+  const manifest = page.waitForRequest(isMasterPlaylist);
+  await play.click();
+  expect(new URL((await manifest).url()).pathname).not.toMatch(/[/,](?:w_|c_limit|ar_)/);
+  await expect.poll(() => requests.filter(isRenditionSegment).length, { timeout: 15_000 }).toBeGreaterThan(1);
+  await expect(page.locator(".vjs-text-track-display")).toContainText(/sneaker/i, { timeout: 15_000 });
+  expect(requests.filter(isWebFont)).toEqual([]);
 });
 
 for (const [file, scroll] of [["click.html", false], ["scroll.html", true]] as const) {

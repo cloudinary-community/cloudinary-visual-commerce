@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { DIRECT_MP4, LONG_VIDEO, POSTER_SIZES, VIDEO, posterSrcset, posterUrl, type VideoMode } from "@/public/product-video/delivery.js";
+import { LONG_VIDEO, POSTER_SIZES, assetFor, directMp4, posterSrcset, posterUrl, type VideoMode } from "@/public/product-video/delivery.js";
 import { REQUEST_ROWS } from "@/public/product-video/network.js";
 import { mount } from "@/public/product-video/player.js";
 
@@ -21,6 +21,9 @@ const metrics = [
 export function LazyProductVideo({ mode }: { mode: VideoMode }) {
   const root = useRef<HTMLDivElement>(null);
   const waiting = mode === "adaptive" && !LONG_VIDEO;
+  const video = assetFor(mode);
+  const adaptive = mode === "adaptive" && !waiting;
+  const fileName = video.publicId.split("/").at(-1);
 
   useEffect(() => {
     if (!root.current) return;
@@ -31,14 +34,15 @@ export function LazyProductVideo({ mode }: { mode: VideoMode }) {
 
   return (
     <div ref={root} data-product-video data-scenario={mode} data-long-video={LONG_VIDEO ? "ready" : "pending"}
-      data-video-label={`${VIDEO.title}. ${VIDEO.duration}-second product video, no audio.`}
+      data-video-label={`${video.title}. ${video.duration}-second product video, no audio.`}
       className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <section id="watch" tabIndex={-1} aria-labelledby="video-title" className="min-w-0 scroll-mt-6">
         <Card>
           <CardHeader>
-            <CardTitle><h2 id="video-title">{waiting ? "Longer product demonstration" : VIDEO.title}</h2></CardTitle>
+            <CardTitle><h2 id="video-title">{waiting ? "Longer product demonstration" : video.title}</h2></CardTitle>
             <CardDescription>{waiting
               ? "Adaptive streaming needs a longer video than this four-second turn. This example waits for an approved demonstration of the same sneaker."
+              : adaptive ? "A 33-second tour of the sneaker, streamed with HLS. The video has no audio."
               : "Follow the white side panel as it wraps around the heel. The video has no audio."}</CardDescription>
           </CardHeader>
           <CardContent>
@@ -46,7 +50,7 @@ export function LazyProductVideo({ mode }: { mode: VideoMode }) {
               {/* The poster sits outside the player, so it stays visible until the first video frame. */}
               {/* eslint-disable-next-line @next/next/no-img-element -- One Cloudinary URL serves the page and the player. */}
               <img className="product-video-poster" src={posterUrl(mode)} srcSet={posterSrcset(mode)} sizes={posterSrcset(mode) ? POSTER_SIZES : undefined}
-                alt="" width={VIDEO.width} height={VIDEO.height} fetchPriority={mode === "scroll" ? "low" : "high"} />
+                alt="" width={video.width} height={video.height} fetchPriority={mode === "scroll" ? "low" : "high"} />
               {mode === "scroll" && <span data-player-loading className="product-video-message" aria-hidden="true">Loading player controls…</span>}
               <span data-video-waiting className="product-video-message" aria-hidden="true">Waiting for the approved longer video</span>
               <span data-video-busy className="product-video-message" aria-hidden="true">Loading video…</span>
@@ -67,9 +71,9 @@ export function LazyProductVideo({ mode }: { mode: VideoMode }) {
                 <>
                   <details>
                     <summary className="w-fit cursor-pointer font-semibold text-primary">Read the video description</summary>
-                    <p className="mt-2 text-muted-foreground">{VIDEO.description}</p>
+                    <p className="mt-2 text-muted-foreground">{video.description}</p>
                   </details>
-                  <p className="text-muted-foreground">Player unavailable? <a href={DIRECT_MP4} className="font-semibold text-primary underline underline-offset-4">Open the video directly</a>.</p>
+                  <p className="text-muted-foreground">Player unavailable? <a href={directMp4(video)} className="font-semibold text-primary underline underline-offset-4">Open the video directly</a>.</p>
                 </>
               )}
             </div>
@@ -121,7 +125,9 @@ export function LazyProductVideo({ mode }: { mode: VideoMode }) {
           </details>
         </CardContent>
         <CardFooter>
-          <p className="text-sm leading-6 text-muted-foreground">In <a href="https://developer.chrome.com/docs/devtools/network/" className="font-semibold text-primary underline underline-offset-4">Chrome DevTools → Network</a>, turn on <strong>Disable cache</strong> and reload. Filter for <code>sneaker-review-edit</code> to see the poster, then press Play and look for the <code>f_auto:video</code> request. Read its response <strong>Content-Type</strong> for the delivered format. Filter for <code>cloudinary-video-player</code> to compare player files.</p>
+          <p className="text-sm leading-6 text-muted-foreground">In <a href="https://developer.chrome.com/docs/devtools/network/" className="font-semibold text-primary underline underline-offset-4">Chrome DevTools → Network</a>, turn on <strong>Disable cache</strong> and reload. Filter for <code>{fileName}</code> to see the poster, then press Play and {adaptive
+            ? <>look for the <code>.m3u8</code> manifest, a rendition playlist and the <code>.m4s</code> segments. Throttle the connection in DevTools and watch the segment names change rendition.</>
+            : <>look for the <code>f_auto:video</code> request. Read its response <strong>Content-Type</strong> for the delivered format.</>} Filter for <code>cloudinary-video-player</code> to compare player files.</p>
         </CardFooter>
       </Card>
     </div>

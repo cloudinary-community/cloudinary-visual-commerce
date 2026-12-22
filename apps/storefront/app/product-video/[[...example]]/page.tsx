@@ -11,7 +11,7 @@ import "@/public/product-video/stage.css";
 const modes = {
   click: { label: "Play on click", description: "The poster image and a small player entry load first. The rest of the player and the video wait for Play. Cloudinary then picks the format for this browser and a width for the player." },
   scroll: { label: "Load when visible", description: "The full player loads as the video scrolls into view. The video itself still waits for Play." },
-  adaptive: { label: "Adaptive streaming", description: "For a longer demonstration, HLS lets the player switch renditions as the connection changes. This example waits for an approved longer video of the sneaker." },
+  adaptive: { label: "Adaptive streaming", description: "For a longer demonstration, HLS lets the player switch renditions as the connection changes. This example streams a 33-second detail tour of the same sneaker." },
   original: { label: "Eager player", description: "The same video, poster and delivery as Play on click, but the full player loads on arrival. The video still waits for Play." },
   autoplay: { label: "Autoplay video", description: "The eager player starts the video muted on arrival. Compare it with Eager player: only autoplay changes." },
   "large-poster": { label: "Oversized poster", description: "The poster is always the 1,280 px source, whatever space it fills. Compare its size with Play on click: only the poster width changes." },

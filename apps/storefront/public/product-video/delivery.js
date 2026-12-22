@@ -16,11 +16,20 @@ export const VIDEO = {
 };
 
 /**
- * The longer demonstration for adaptive streaming. Set this to an approved
- * video of the same product, long enough to change renditions mid-play.
- * @type {null | { cloudName: string, publicId: string, version: number, width: number, height: number, duration: number, title: string }}
+ * The longer demonstration for adaptive streaming: a 33-second detail tour of the same sneaker,
+ * long enough for several segments, so the player can change renditions mid-play.
+ * @type {null | typeof VIDEO}
  */
-export const LONG_VIDEO = null;
+export const LONG_VIDEO = {
+  cloudName: "demo-article-projects",
+  publicId: "visual-commerce/lazy-load-stream-video/sneaker-detail-tour",
+  version: 1797974354,
+  width: 1280,
+  height: 720,
+  duration: 33,
+  title: "Red sneaker: detail tour",
+  description: "A tour of the red SPRINT sneaker: a three-quarter view, a turn from the side to the heel, then close views of the white side panel, the SPRINT lettering on the heel, the laces, the mesh and the toe. It ends on a studio backdrop. The video has no audio.",
+};
 
 export const VIDEO_MODES = /** @type {const} */ (["click", "scroll", "adaptive", "original", "autoplay", "large-poster"]);
 
@@ -29,9 +38,18 @@ export const VIDEO_MODES = /** @type {const} */ (["click", "scroll", "adaptive",
 const assetPath = (asset) => `v${asset.version}/${asset.publicId.split("/").map(encodeURIComponent).join("/")}`;
 const deliveryBase = (asset) => `https://res.cloudinary.com/${asset.cloudName}/video/upload`;
 
-/** Direct link for shoppers whose browser can't run the player. */
-export const DIRECT_MP4 = `${deliveryBase(VIDEO)}/f_auto:video,q_auto/${assetPath(VIDEO)}.mp4`;
 export const CAPTIONS_PATH = "/product-video/sneaker-turn.vtt";
+export const LONG_CAPTIONS_PATH = "/product-video/sneaker-detail-tour.vtt";
+
+/** @param {VideoMode} mode The video each test plays: the longer tour only for adaptive streaming. */
+export function assetFor(mode) {
+  return mode === "adaptive" && LONG_VIDEO ? LONG_VIDEO : VIDEO;
+}
+
+/** Direct link for shoppers whose browser can't run the player. */
+export function directMp4(asset = VIDEO) {
+  return `${deliveryBase(asset)}/f_auto:video,q_auto/${assetPath(asset)}.mp4`;
+}
 
 /** Poster candidates. The source is 1,280 px wide, so c_limit never enlarges it. */
 export const POSTER_WIDTHS = [640, 848, 1280];
@@ -50,12 +68,12 @@ export function posterAt(width, asset = VIDEO) {
 
 /** @param {VideoMode} mode */
 export function posterUrl(mode) {
-  return posterAt(mode === "large-poster" ? VIDEO.width : 848);
+  return posterAt(mode === "large-poster" ? VIDEO.width : 848, assetFor(mode));
 }
 
 /** @param {VideoMode} mode Only the oversized-poster test drops the responsive candidates. */
 export function posterSrcset(mode) {
-  return mode === "large-poster" ? undefined : POSTER_WIDTHS.map((width) => `${posterAt(width)} ${width}w`).join(", ");
+  return mode === "large-poster" ? undefined : POSTER_WIDTHS.map((width) => `${posterAt(width, assetFor(mode))} ${width}w`).join(", ");
 }
 
 /** @param {VideoMode} mode The full player loads on arrival only in these two tests. */
