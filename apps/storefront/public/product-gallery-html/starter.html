@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red sneaker gallery</title>
+<div id="shoe" style="max-width: 600px; margin: auto"></div>
+<script src="https://product-gallery-v2.cloudinary.com/2.0.3/all.js"></script>
+<script>
+  cloudinary.galleryWidget({
+    cloudName: "demo",
+    container: "#shoe",
+    zoom: true,
+    preload: ["image"],
+    mediaAssets: [
+      { publicId: "docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter",
+        altText: "Red SPRINT sneaker, three-quarter view" },
+      { publicId: "docs/pgw_blog/red_sneaker/red_sneaker_4_rear",
+        altText: "Red sneaker from behind, with SPRINT across the heel" },
+      { tag: "red_sneaker_360_pgw_demo", mediaType: "spin" }
+    ]
+  }).render();
+</script>
+</html>

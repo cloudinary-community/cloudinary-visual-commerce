@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red sneaker gallery: zoom, 360° spin, video and optional 3D</title>
+<meta name="description" content="Cloudinary Product Gallery in plain HTML: zoom, a tagged 360° spin, video and an optional 3D model of one red sneaker.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root { color-scheme: light; --ink: #0c163b; --muted: #596176; --line: #e2e6ef; --brand: #2640c2; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  /* A clear keyboard focus ring on the thumbnails and the main viewer. */
+  .pgw.galleryWrapper .thumbnailButton:focus-visible,
+  .pgw.galleryWrapper .carousel-viewer-wrap .assetWrapper:focus-visible::after {
+    outline: 3px solid #2640c2;
+    outline-offset: -3px;
+  }
+  main { width: min(100% - 2rem, 46rem); margin: 2rem auto 3rem; }
+  h1 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5rem; }
+  p { margin: .5rem 0; }
+  .lead { color: var(--muted); }
+  /* Reserve the gallery's space before the script runs: a square viewer plus the 69 px thumbnail strip. */
+  .stage { container-type: inline-size; max-width: 560px; margin: 1.25rem auto 0; }
+  #shoe { min-height: calc(100cqw + 69px); }
+  #shoe > img { display: block; width: 100%; height: auto; }
+  .note { max-width: 560px; margin: .6rem auto 0; padding: .5rem .75rem; border-left: 4px solid #e0a33a; background: #fff8ec; border-radius: 0 8px 8px 0; font-size: .92rem; }
+  .note:empty { display: none; }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 1.5rem 0 0; padding: .75rem 1rem 1rem; }
+  legend { font-weight: 650; padding: 0 .3rem; }
+  .tiers { display: flex; flex-wrap: wrap; gap: .5rem; }
+  button { font: 600 .92rem/1.2 system-ui, sans-serif; min-height: 44px; padding: .55rem .9rem; border-radius: 999px; border: 1px solid #c9d1ed; background: #fff; color: var(--brand); cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button:focus-visible { outline: 3px solid #5970f7; outline-offset: 2px; }
+  #question { color: var(--muted); }
+  pre { margin: .75rem 0 0; padding: .75rem; background: #f6f8fc; border: 1px solid var(--line); border-radius: 8px; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .75rem; }
+  #transcript { max-width: 560px; margin: .75rem auto 0; color: var(--muted); font-size: .92rem; }
+  small { color: var(--muted); }
+  /* Inside an article embed, the article supplies the heading. */
+  .embed main { margin: .5rem auto 1rem; }
+  .embed h1, .embed .lead, .embed .foot { display: none; }
+  .embed .stage { margin-top: 0; }
+</style>
+<script>
+  const query = new URLSearchParams(location.search);
+  if (query.has("embed")) document.documentElement.classList.add("embed");
+  // Fetch the spin's frame list while the gallery script downloads. The image-only tiers have no spin.
+  if (!["image", "detail"].includes(query.get("tier"))) {
+    document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "fetch", crossOrigin: "anonymous", href: "https://res.cloudinary.com/demo/image/list/red_sneaker_360_pgw_demo.json" }));
+  }
+</script>
+</head>
+<body>
+<main>
+  <h1>How does the white panel wrap around the heel of this sneaker?</h1>
+  <p class="lead">Zoom in on an image, then open the 360° view and turn the shoe to the heel.</p>
+
+  <div class="stage">
+    <!-- The first image paints straight away, with or without JavaScript. Its srcset matches the
+         gallery's own image URLs, so the gallery reuses the downloaded file when it replaces this. -->
+    <div id="shoe">
+      <img src="https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_600,q_auto,w_600/c_pad,h_600,w_600/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1"
+        srcset="https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_300,q_auto,w_300/c_pad,h_300,w_300/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 300w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_400,q_auto,w_400/c_pad,h_400,w_400/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 400w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_500,q_auto,w_500/c_pad,h_500,w_500/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 500w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_600,q_auto,w_600/c_pad,h_600,w_600/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 600w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_700,q_auto,w_700/c_pad,h_700,w_700/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 700w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_800,q_auto,w_800/c_pad,h_800,w_800/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 800w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_900,q_auto,w_900/c_pad,h_900,w_900/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 900w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1000,q_auto,w_1000/c_pad,h_1000,w_1000/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1000w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1100,q_auto,w_1100/c_pad,h_1100,w_1100/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1100w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1200,q_auto,w_1200/c_pad,h_1200,w_1200/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1200w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1300,q_auto,w_1300/c_pad,h_1300,w_1300/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1300w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1400,q_auto,w_1400/c_pad,h_1400,w_1400/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1400w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1500,q_auto,w_1500/c_pad,h_1500,w_1500/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1500w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1600,q_auto,w_1600/c_pad,h_1600,w_1600/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1600w,
+        https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1700,q_auto,w_1700/c_pad,h_1700,w_1700/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter?pgw=1 1700w"
+        sizes="(max-width: 592px) calc(100vw - 2rem), 560px" width="560" height="560" fetchpriority="high"
+        alt="Red SPRINT sneaker, three-quarter view">
+    </div>
+  </div>
+  <p class="note" id="note" role="status"></p>
+  <p id="transcript" hidden><strong>Video transcript:</strong> “Light, springy, and ready for every mile.” The video starts muted.</p>
+
+  <fieldset>
+    <legend>Product tier (illustrative)</legend>
+    <div class="tiers" id="tiers">
+      <button type="button" value="image" aria-pressed="false">Image only</button>
+      <button type="button" value="detail" aria-pressed="false">Detail and zoom</button>
+      <button type="button" value="spin" aria-pressed="true">360° spin</button>
+      <button type="button" value="video" aria-pressed="false">Video</button>
+      <button type="button" value="model" aria-pressed="false">Optional 3D</button>
+    </div>
+    <p id="question">360° spin: How does the white panel wrap around the heel?</p>
+    <pre><code id="delta">Compared with Detail and zoom:
++ {"tag":"red_sneaker_360_pgw_demo","mediaType":"spin"}</code></pre>
+    <div class="row"><button type="button" id="reset">Reset</button><small id="count">5 views</small></div>
+  </fieldset>
+  <p class="foot"><small>Cloudinary Product Gallery 2.0.3 · public demo assets · <a href="starter.html">Minimal starter</a></small></p>
+</main>
+
+<script>
+  // Runs straight away. The main image is already on screen; say so if the gallery takes a while.
+  window.galleryTimer = setTimeout(function () { document.getElementById("note").textContent = "The main image is ready. The rest of the gallery is still loading."; }, 4000);
+</script>
+<script src="https://product-gallery-v2.cloudinary.com/2.0.3/all.js" defer></script>
+<script type="module">
+  // Module scripts run after the deferred gallery script, whether it loaded or failed.
+  const FOLDER = "docs/pgw_blog/red_sneaker/";
+  const VIEWS = {
+    threeQuarter: { publicId: FOLDER + "red_sneaker_1_three_quarter", altText: "Red SPRINT sneaker, three-quarter view" },
+    side: { publicId: FOLDER + "red_sneaker_2_side", altText: "Red sneaker, side view, with the white panel sweeping back toward the heel" },
+    rear: { publicId: FOLDER + "red_sneaker_4_rear", altText: "Red sneaker from behind, with SPRINT across the heel" },
+    detail: { publicId: FOLDER + "red_sneaker_6_detail", altText: "Close-up of the red mesh upper, the laces and SPRINT on the tongue" },
+    spin: { tag: "red_sneaker_360_pgw_demo", mediaType: "spin" },
+    video: { publicId: FOLDER + "video/red_sneaker_lifestyle", mediaType: "video", altText: "Runner in red sneakers on a riverside path at sunset, 8-second video" },
+    model: { publicId: "docs/3d/red_sneaker", mediaType: "3d", altText: "3D model of the red sneaker" }
+  };
+  // Shown in place of the 3D model where the browser can't render WebGL.
+  const MODEL_FALLBACK = { publicId: FOLDER + "red_sneaker_5_top", altText: "Red sneaker seen from above" };
+  // Illustrative product tiers: rename them to match yours. Each one adds a view for one more shopper question.
+  const TIERS = {
+    image: { label: "Image only", question: "What does it look like?", views: ["threeQuarter", "side", "rear"], zoom: false },
+    detail: { label: "Detail and zoom", question: "What is it made of?", views: ["threeQuarter", "side", "rear", "detail"], zoom: true },
+    spin: { label: "360° spin", question: "How does the white panel wrap around the heel?", views: ["threeQuarter", "side", "rear", "detail", "spin"], zoom: true },
+    video: { label: "Video", question: "How does it look in motion?", views: ["threeQuarter", "side", "rear", "detail", "spin", "video"], zoom: true },
+    model: { label: "Optional 3D", question: "Can I check an angle the spin doesn’t show?", views: ["threeQuarter", "side", "rear", "detail", "spin", "video", "model"], zoom: true }
+  };
+  const DEFAULT_TIER = "spin";
+  const $ = (id) => document.getElementById(id);
+  const canRender3d = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+
+  function assetsFor(tier) {
+    return TIERS[tier].views.map((view) => (view === "model" && !canRender3d ? MODEL_FALLBACK : VIEWS[view]));
+  }
+  function deltaFor(tier) {
+    const names = Object.keys(TIERS), i = names.indexOf(tier);
+    const base = names[i - 1];
+    if (!base) return 'zoom: false,\nmediaAssets: [\n  ' + assetsFor(tier).map((a) => JSON.stringify(a)).join(",\n  ") + "\n]";
+    const added = TIERS[tier].views.filter((v) => !TIERS[base].views.includes(v));
+    const lines = added.map((v) => "+ " + JSON.stringify(v === "model" && !canRender3d ? MODEL_FALLBACK : VIEWS[v]));
+    if (TIERS[tier].zoom !== TIERS[base].zoom) lines.unshift("+ zoom: " + TIERS[tier].zoom);
+    return "Compared with " + TIERS[base].label + ":\n" + lines.join("\n");
+  }
+
+  const requested = new URLSearchParams(location.search).get("tier");
+  let tier = Object.hasOwn(TIERS, requested ?? "") ? requested : DEFAULT_TIER;
+  let gallery;
+
+  function show(next, announce, initial = false) {
+    tier = next;
+    for (const button of $("tiers").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.value === tier));
+    $("question").textContent = TIERS[tier].label + ": " + TIERS[tier].question;
+    $("delta").textContent = deltaFor(tier);
+    $("count").textContent = TIERS[tier].views.length + " views";
+    $("transcript").hidden = !TIERS[tier].views.includes("video");
+    if (gallery && !initial) {
+      gallery.update({ zoom: TIERS[tier].zoom, mediaAssets: assetsFor(tier) });
+      gallery.setItem(0);
+    }
+    if (announce) $("note").textContent = "Showing the " + TIERS[tier].label + " tier: " + TIERS[tier].views.length + " views.";
+    if (tier === "model" && !canRender3d) $("note").textContent = "This browser can’t show 3D, so the gallery shows an image from above instead.";
+    checkSpin();
+  }
+
+  // If the spin's tag list can't be loaded, the gallery leaves the spin out and still shows the images.
+  let spinCheck;
+  function checkSpin() {
+    clearTimeout(spinCheck);
+    if (!gallery || !TIERS[tier].views.includes("spin")) return;
+    spinCheck = setTimeout(() => {
+      if (!$("shoe").querySelector('[aria-label*="360"]')) $("note").textContent = "The 360° view isn’t available right now. The side and rear images still show the heel.";
+    }, 5000);
+  }
+
+  for (const button of $("tiers").querySelectorAll("button")) button.addEventListener("click", () => show(button.value, true));
+  $("reset").addEventListener("click", () => { show(DEFAULT_TIER, false); $("note").textContent = "Reset to the " + TIERS[DEFAULT_TIER].label + " tier."; });
+
+  if (window.cloudinary?.galleryWidget) {
+    clearTimeout(window.galleryTimer);
+    gallery = cloudinary.galleryWidget({
+      cloudName: "demo",
+      container: "#shoe",
+      aspectRatio: "square",
+      carouselLocation: "bottom",
+      zoom: TIERS[tier].zoom,
+      preload: ["image"],
+      spinProps: { animate: "none" },
+      videoProps: { controls: "all", autoplay: false },
+      mediaAssets: assetsFor(tier)
+    });
+    gallery.render();
+    $("note").textContent = "";
+  } else {
+    clearTimeout(window.galleryTimer);
+    $("note").textContent = "The gallery didn’t load, so here’s the main image. Reload the page to try again.";
+  }
+  show(tier, false, true);
+
+  // When this page is embedded, report its height so the parent can size the frame.
+  if (parent !== window) new ResizeObserver(() => parent.postMessage({ type: "example-height", height: Math.ceil(document.documentElement.scrollHeight) }, "*")).observe(document.body);
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* Paint the server-rendered main image as soon as it arrives, instead of after hydration. */
+.pgw img.mainImage--hidden {
+  opacity: 1;
+}
+
+/* A clear keyboard focus ring on the thumbnails and the main viewer. */
+.pgw.galleryWrapper .thumbnailButton:focus-visible,
+.pgw.galleryWrapper .carousel-viewer-wrap .assetWrapper:focus-visible::after {
+  outline: 3px solid #2640c2;
+  outline-offset: -3px;
+}
