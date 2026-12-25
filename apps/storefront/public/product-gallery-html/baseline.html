@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Single-image baseline</title>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #0c163b; background: #fff; }
+  main { width: min(100% - 2rem, 560px); margin: 1rem auto; }
+  h1 { font-size: 1.1rem; margin: 0 0 .75rem; }
+  .stage { container-type: inline-size; min-height: calc(100cqw + 69px); }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Red SPRINT sneaker</h1>
+  <!-- The same first image as the gallery, with the same candidate files and slot width, and no gallery script. -->
+  <div class="stage">
+    <img alt="Red SPRINT sneaker, three-quarter view" width="1000" height="1000" fetchpriority="high"
+      sizes="(max-width: 592px) calc(100vw - 2rem), 560px"
+      srcset="https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_100,q_auto,w_100/c_pad,h_100,w_100/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 100w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_200,q_auto,w_200/c_pad,h_200,w_200/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 200w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_300,q_auto,w_300/c_pad,h_300,w_300/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 300w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_400,q_auto,w_400/c_pad,h_400,w_400/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 400w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_500,q_auto,w_500/c_pad,h_500,w_500/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 500w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_600,q_auto,w_600/c_pad,h_600,w_600/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 600w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_700,q_auto,w_700/c_pad,h_700,w_700/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 700w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_800,q_auto,w_800/c_pad,h_800,w_800/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 800w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_900,q_auto,w_900/c_pad,h_900,w_900/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 900w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1000,q_auto,w_1000/c_pad,h_1000,w_1000/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1000w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1100,q_auto,w_1100/c_pad,h_1100,w_1100/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1100w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1200,q_auto,w_1200/c_pad,h_1200,w_1200/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1200w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1300,q_auto,w_1300/c_pad,h_1300,w_1300/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1300w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1400,q_auto,w_1400/c_pad,h_1400,w_1400/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1400w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1500,q_auto,w_1500/c_pad,h_1500,w_1500/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1500w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1600,q_auto,w_1600/c_pad,h_1600,w_1600/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1600w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1700,q_auto,w_1700/c_pad,h_1700,w_1700/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1700w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1800,q_auto,w_1800/c_pad,h_1800,w_1800/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1800w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_1900,q_auto,w_1900/c_pad,h_1900,w_1900/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 1900w,
+         https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_2000,q_auto,w_2000/c_pad,h_2000,w_2000/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter 2000w"
+      src="https://res.cloudinary.com/demo/image/upload/b_rgb:FFFFFF,c_pad,f_auto,h_600,q_auto,w_600/c_pad,h_600,w_600/v1/docs/pgw_blog/red_sneaker/red_sneaker_1_three_quarter">
+  </div>
+</main>
+</body>
+</html>

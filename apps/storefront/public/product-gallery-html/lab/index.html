@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Break the sneaker gallery on purpose, then fix it</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root { color-scheme: light; --ink: #0c163b; --muted: #596176; --line: #e2e6ef; --brand: #2640c2; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  main { width: min(100% - 2rem, 46rem); margin: 1.5rem auto 2.5rem; }
+  h1 { font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; margin: 0 0 .5rem; }
+  h2 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
+  p { margin: .45rem 0; }
+  .embed h1, .embed .intro, .embed #modes, .embed .foot { display: none; }
+  .embed main { margin: .5rem auto 1rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+  a.button { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .9rem; border-radius: 999px; border: 1px solid #c9d1ed; color: var(--brand); text-decoration: none; font-weight: 600; font-size: .92rem; }
+  a.button[aria-current="page"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  a.button:focus-visible { outline: 3px solid #5970f7; outline-offset: 2px; }
+  .state { padding: .6rem .85rem; border-radius: 0 10px 10px 0; border-left: 4px solid #2e9a62; background: #f1faf5; }
+  .state.broken { border-left-color: #c2410c; background: #fff4ed; }
+  .stage { container-type: inline-size; max-width: 480px; margin: 1rem auto 0; }
+  #shoe { min-height: calc(100cqw + 69px); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: .4rem; }
+  th, td { text-align: start; padding: .35rem .45rem; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: top; }
+  thead th { border-top: 0; color: var(--muted); }
+  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; margin-top: .4rem; }
+  .strip figure { margin: 0; text-align: center; font-size: .75rem; color: var(--muted); }
+  .strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; }
+  .strip .jump img { border-color: #c2410c; box-shadow: 0 0 0 2px #fed7aa; }
+  small, .muted { color: var(--muted); }
+  code { font: .85em ui-monospace, monospace; background: #f2f4fb; padding: .08em .3em; border-radius: 4px; overflow-wrap: anywhere; }
+</style>
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<main>
+  <h1>Break it on purpose, then fix it</h1>
+  <p class="muted intro">Each failure changes one thing. The first two are simulated in this browser by a service worker; nothing changes in Cloudinary.</p>
+  <nav aria-label="Choose a failure" id="modes"></nav>
+  <p class="state" id="state" role="status">Loading…</p>
+  <div class="stage"><div id="shoe"></div></div>
+  <h2>What this page loaded before you touched the gallery</h2>
+  <div id="evidence"><p class="muted">Collecting requests…</p></div>
+  <div id="extra"></div>
+  <p class="foot"><small>Cloudinary Product Gallery 2.0.3 · public demo assets · <a href="../index.html">Complete example</a></small></p>
+</main>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const MODES = {
+    none: { label: "Restored", broken: false, text: "Working: frames in order, the tag list loads, and only images are preloaded." },
+    order: { label: "Misordered frames", broken: true, text: "Simulated: the 36 spin frames are named -1 to -36 without zero padding. Drag the 360° view: it jumps from the front to the side, then back." },
+    list: { label: "Blocked tag list", broken: true, text: "Simulated: the spin's tag list returns 404, as it does when Resource list delivery is restricted. The images still load; the 360° view is missing." },
+    preload: { label: "Preload everything", broken: true, text: "preload: [\"image\", \"video\", \"spin\", \"3d\"]. The spin frames, the video and the 3D model download before anyone opens them." }
+  };
+  const mode = Object.hasOwn(MODES, params.get("break") ?? "") ? params.get("break") : "none";
+  const embed = params.has("embed") ? "&embed=1" : "";
+  for (const [name, m] of Object.entries(MODES)) {
+    const a = Object.assign(document.createElement("a"), { className: "button", href: "?break=" + name + embed, textContent: m.label });
+    if (name === mode) a.setAttribute("aria-current", "page");
+    $("modes").append(a);
+  }
+  $("state").textContent = MODES[mode].text;
+  $("state").classList.toggle("broken", MODES[mode].broken);
+
+  // The simulations need the service worker to control this page before the gallery loads.
+  async function ready() {
+    if (!("serviceWorker" in navigator)) return mode === "none" || mode === "preload";
+    await navigator.serviceWorker.register("sw.js");
+    if (navigator.serviceWorker.controller) return true;
+    await new Promise((ok) => { navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }); setTimeout(ok, 3000); });
+    return !!navigator.serviceWorker.controller || mode === "none" || mode === "preload";
+  }
+  if (!(await ready())) $("state").textContent = "This browser can’t run the simulation. Open the page in Chrome, Edge, Firefox or Safari.";
+
+  await new Promise((ok, fail) => document.head.append(Object.assign(document.createElement("script"), { src: "https://product-gallery-v2.cloudinary.com/2.0.3/all.js", onload: ok, onerror: fail })));
+  const FOLDER = "docs/pgw_blog/red_sneaker/";
+  const gallery = cloudinary.galleryWidget({
+    cloudName: "demo",
+    container: "#shoe",
+    aspectRatio: "square",
+    carouselLocation: "bottom",
+    zoom: true,
+    preload: mode === "preload" ? ["image", "video", "spin", "3d"] : ["image"],
+    spinProps: { animate: "none" },
+    videoProps: { controls: "all", autoplay: false },
+    mediaAssets: [
+      { publicId: FOLDER + "red_sneaker_1_three_quarter", altText: "Red SPRINT sneaker, three-quarter view" },
+      { publicId: FOLDER + "red_sneaker_4_rear", altText: "Red sneaker from behind, with SPRINT across the heel" },
+      { tag: "red_sneaker_360_pgw_demo", mediaType: "spin" },
+      { publicId: FOLDER + "video/red_sneaker_lifestyle", mediaType: "video", altText: "Runner in red sneakers on a riverside path at sunset, 8-second video" },
+      { publicId: "docs/3d/red_sneaker", mediaType: "3d", altText: "3D model of the red sneaker" }
+    ]
+  });
+  gallery.render();
+
+  // Group what the browser completed before the first click. Cross-origin files without
+  // Timing-Allow-Origin report 0 bytes: that means "not reported", not "nothing downloaded".
+  const ROWS = [["script", "Gallery script"], ["list", "Spin tag list"], ["thumb", "Thumbnails"], ["image", "Images"], ["spin", "Spin frames"], ["video", "Video"], ["model", "3D model and decoder"]];
+  const kind = (u) => {
+    if (u.hostname === "product-gallery-v2.cloudinary.com") return "script";
+    if (u.hostname === "www.gstatic.com") return "model";
+    if (u.hostname !== "res.cloudinary.com" || u.searchParams.has("lab")) return null;
+    if (u.pathname.includes("/image/list/")) return "list";
+    if (/[,/](w_(50|100))[,/]/.test(u.pathname)) return "thumb";
+    if (u.pathname.includes("f_glb")) return "model";
+    if (u.pathname.includes("/video/upload/") && !u.searchParams.has("tmb")) return "video";
+    if (u.pathname.includes("/360/")) return "spin";
+    return "image";
+  };
+  const entries = [];
+  let touched = false;
+  addEventListener("pointerdown", () => { touched = true; }, { capture: true, once: true });
+  addEventListener("keydown", () => { touched = true; }, { capture: true, once: true });
+  new PerformanceObserver((list) => { if (!touched) for (const e of list.getEntries()) { const k = kind(new URL(e.name)); if (k) entries.push({ k, e }); } render(); }).observe({ type: "resource", buffered: true });
+  let pending;
+  function render() {
+    clearTimeout(pending);
+    pending = setTimeout(() => {
+      const rows = ROWS.map(([k, label]) => {
+        const list = entries.filter((x) => x.k === k);
+        const bytes = list.reduce((t, x) => t + x.e.transferSize, 0);
+        const hidden = list.some((x) => x.e.transferSize === 0 && x.e.decodedBodySize === 0);
+        const failed = list.filter((x) => x.e.responseStatus >= 400).length;
+        const cell = !list.length ? "None" : (bytes ? (hidden ? "≥ " : "") + (bytes / 1024).toFixed(1) + " KiB" : "Size not reported") + " · " + list.length + " request" + (list.length > 1 ? "s" : "") + (failed ? " · " + failed + " failed" : "");
+        return "<tr><th scope=\"row\">" + label + "</th><td>" + cell + "</td></tr>";
+      }).join("");
+      $("evidence").innerHTML = "<table><thead><tr><th scope=\"col\">Request</th><th scope=\"col\">This visit, before any click</th></tr></thead><tbody>" + rows + "</tbody></table>";
+    }, 250);
+  }
+
+  // For the order failure: show the order the widget will use. It sorts tagged frames by public ID as text.
+  if (mode === "order" || mode === "none") {
+    const data = await (await fetch("https://res.cloudinary.com/demo/image/list/red_sneaker_360_pgw_demo.json?lab=1")).json().catch(() => null);
+    if (data) {
+      const ids = data.resources.map((r) => r.public_id).sort((a, b) => a.localeCompare(b));
+      const n = (id) => Number(id.split("-").pop());
+      const first = ids.slice(0, 12);
+      $("extra").innerHTML = "<h2>The first 12 frames, in the order the gallery plays them</h2><div class=\"strip\">" + first.map((id, i) => {
+        const jump = i > 0 && Math.abs(n(id) - n(first[i - 1])) > 1;
+        const file = id.replace(/-(\d)$/, "-0$1");
+        return "<figure" + (jump ? " class=\"jump\"" : "") + "><img loading=\"lazy\" alt=\"Frame " + n(id) + "\" src=\"https://res.cloudinary.com/demo/image/upload/c_pad,w_96,h_96,b_white/f_auto/q_auto/" + file + "?lab=1\"><figcaption>" + id.split("/").pop().replace("red_sneaker_360", "") + "</figcaption></figure>";
+      }).join("") + "</div><p class=\"muted\">" + (mode === "order" ? "Text sorting puts -10 after -1, so the spin jumps. Fix: zero-pad the frame numbers (-01 … -36) when you upload, then retest." : "Zero-padded names sort in capture order: -01, -02, -03 …") + "</p>";
+    }
+  }
+  if (parent !== window) new ResizeObserver(() => parent.postMessage({ type: "example-height", height: Math.ceil(document.documentElement.scrollHeight) }, "*")).observe(document.body);
+</script>
+</body>
+</html>
